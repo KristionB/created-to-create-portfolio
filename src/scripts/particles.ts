@@ -140,29 +140,29 @@ const bustGen: Gen = makeGen((_i, rand, set) => {
     const jaw = sy < -0.15 ? 1 - 0.34 * Math.min(1, (-sy - 0.15) / 0.85) : 1;
     const cheek = 1 + 0.07 * Math.exp(-((sy + 0.05) ** 2) / 0.02);
     const brow = 1 - 0.05 * Math.exp(-((sy - 0.32) ** 2) / 0.01);
-    const x = sx * 0.27 * jaw * cheek * brow;
-    const y = 0.5 + sy * 0.34;
+    const x = sx * 0.24 * jaw * cheek * brow;
+    const y = 0.52 + sy * 0.36;
     const rim = Math.abs(sx) > 0.94;
-    const face = dim(WARM_WHITE, 0.22 + 0.34 * Math.max(0, sz));
-    const c = rim ? dim(GOLD, 0.85) : face;
-    set(x, y, dim(c, 0.55 + rand() * 0.3), 1);
+    const face = dim(WARM_WHITE, 0.5 + 0.42 * Math.max(0, sz));
+    const c = rim ? dim(GOLD, 0.95) : face;
+    set(x, y, dim(c, 0.82 + rand() * 0.18), 1);
   } else if (r < 0.48) {
-    // Connected neck, overlapping head and shoulders so there is no gap.
-    const y = -0.16 + rand() * 0.42;
-    const halfW = 0.105 + 0.035 * Math.max(0, -y);
-    const x = clamp(gauss(rand, 0.07), -halfW, halfW);
+    // Short, sturdy neck overlapping head and shoulders so there is no gap.
+    const y = -0.04 + rand() * 0.28;
+    const halfW = 0.095 + 0.03 * Math.max(0, -y);
+    const x = clamp(gauss(rand, 0.06), -halfW, halfW);
     const rim = Math.abs(x) > halfW - 0.018;
-    set(x, y, dim(rim ? GOLD : WARM_WHITE, rim ? 0.7 : 0.28 + rand() * 0.22), 0.4);
+    set(x, y, dim(rim ? GOLD : WARM_WHITE, rim ? 0.8 : 0.45 + rand() * 0.25), 0.4);
   } else {
-    // Narrower contoured shoulders and torso.
+    // Shoulders widest at the shoulder line, tapering to the truncated base.
     const t = Math.pow(rand(), 0.85); // 0 bottom, 1 shoulder line
-    const halfW = 0.6 - 0.3 * t * t;
+    const halfW = 0.48 + 0.16 * t;
     const x = (rand() * 2 - 1) * halfW;
     const edge = Math.abs(x) / halfW;
-    const y = -1 + t * (1.02 - 0.16 * edge * edge);
+    const y = -0.95 + t * (0.98 - 0.2 * edge * edge);
     const rim = edge > 0.94;
-    const c = rim ? dim(GOLD, 0.8) : dim(WARM_WHITE, 0.18 + rand() * 0.28);
-    set(x, y, dim(c, 0.5 + rand() * 0.3), 0.15);
+    const c = rim ? dim(GOLD, 0.85) : dim(WARM_WHITE, 0.34 + rand() * 0.3);
+    set(x, y, dim(c, 0.8 + rand() * 0.2), 0.15);
   }
 });
 
@@ -267,7 +267,7 @@ interface ShapeDef {
 const SHAPE_DEFS: ShapeDef[] = [
   { gen: dustGen(0.65), placeDesktop: [0.55, 0, 0.85, 0.55], placeMobile: [0, 0.35, 0.65, 0.4] }, // 0 dust
   { gen: crossGen(0), placeDesktop: [0.92, 0.02, 0.58, 0.8], placeMobile: [0, 0.52, 0.36, 0.65] }, // 1 cross
-  { gen: bustGen, placeDesktop: [0.94, -0.06, 0.62, 0.9], placeMobile: [0, 0.5, 0.36, 0.75] }, // 2 bust
+  { gen: bustGen, placeDesktop: [0.9, -0.06, 0.68, 1], placeMobile: [0, 0.5, 0.36, 0.75] }, // 2 bust
   { gen: dustGen(0.35), placeDesktop: [-0.8, 0.1, 0.8, 0.35], placeMobile: [0, 0.35, 0.65, 0.3] }, // 3 quiet dust
   { gen: apertureGen, placeDesktop: [0.98, 0.22, 0.5, 0.5], placeMobile: [0, 0.55, 0.34, 0.45] }, // 4 aperture
   { gen: handshakeGen, placeDesktop: [1.0, 0.18, 0.48, 0.65], placeMobile: [0, 0.55, 0.32, 0.6] }, // 5 Handshake H
