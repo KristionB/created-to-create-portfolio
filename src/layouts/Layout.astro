@@ -15,12 +15,20 @@ import "../styles/hero.css";
 import { site } from "../data/site";
 import AmbientFish from "../components/AmbientFish.astro";
 
-const title = `${site.name}: ${site.headline}`;
-const description =
-  "Kristion Bivens is an Information Systems student at Kennesaw State University building with AI and business technology. Created to create. Faith, technology, purpose.";
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+}
+const {
+  title = `${site.name}: ${site.headline}`,
+  description =
+    "Kristion Bivens is an Information Systems student at Kennesaw State University building with AI and business technology. Created to create. Faith, technology, purpose.",
+  path = "/",
+} = Astro.props;
 // TODO(domain): live pages.dev address; keep in sync
 // with `site` in astro.config.mjs.
-const canonical = "https://kristionbivens.pages.dev/";
+const canonical = `https://kristionbivens.pages.dev${path}`;
 const ogImage = "https://kristionbivens.pages.dev/og.png";
 
 const personSchema = {

@@ -2,7 +2,13 @@
 import { mediaKit } from "../data/media-kit";
 import { site } from "../data/site";
 
-const maxViews = Math.max(...mediaKit.platforms.map((p) => p.trackedViews));
+const topThree = mediaKit.topContent.slice(0, 3);
+const snapshot = mediaKit.snapshot.slice(0, 3);
+const gradients = [
+  "linear-gradient(160deg, #2f5d3a 0%, #7fae7a 58%, #e8cf9a 130%)",
+  "linear-gradient(160deg, #8a3324 0%, #d24b3e 58%, #e8a87c 130%)",
+  "linear-gradient(160deg, #5c4a1f 0%, #c9a24f 58%, #f3e2b8 130%)",
+];
 ---
 
 <section class="section" id="faith" aria-labelledby="faith-heading">
@@ -12,99 +18,182 @@ const maxViews = Math.max(...mediaKit.platforms.map((p) => p.trackedViews));
     “{site.verse.text}”
     <cite>{site.verse.reference}</cite>
   </blockquote>
-  <p class="lede">
-    I share Bible teaching, campus-ministry moments, and encouragement online so
-    people can see my love for Christ. Here's the reach so far, with real numbers,
-    honestly labeled.
-  </p>
 
-  <div class="grid snapshot" aria-label="Audience snapshot">
-    {
-      mediaKit.snapshot.map((stat) => (
-        <article class="panel stat">
-          <p class="value">{stat.value}</p>
-          <p class="label">{stat.label}</p>
-        </article>
-      ))
-    }
-  </div>
+  <a
+    class="panel creator-summary"
+    href="/media-kit/"
+    aria-label="Open the media kit: Kristion Bivens faith content on Instagram and TikTok"
+  >
+    <span class="creator-pill">Creator</span>
+    <span class="creator-heading">I also make content that points people to Christ</span>
+    <span class="creator-lede">
+      Faith teaching and ROAR campus-ministry moments on Instagram
+      (@kristionbivens) and TikTok (@theekristionbivens), with 41K+ tracked
+      views so far. Here is the reach, honestly labeled.
+    </span>
 
-  <div class="grid platforms">
-    {
-      mediaKit.platforms.map((platform) => (
-        <article class="panel platform">
-          <h3>
-            {platform.name} <span class="handle">{platform.handle}</span>
-          </h3>
-          <p class="bio">
-            {platform.displayName}: {platform.bio}
-          </p>
-          <div class="platform-stats">
-            {platform.stats.map((stat) => (
-              <div>
-                <p class="value">{stat.value}</p>
-                <p class="label">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-          <div class="bar" aria-hidden="true">
-            <span style={`width: ${Math.round((platform.trackedViews / maxViews) * 100)}%`} />
-          </div>
-          <p class="bar-label">
-            Tracked views: {platform.trackedViews.toLocaleString("en-US")}
-          </p>
-          <p class="blurb">{platform.blurb}</p>
-          <a class="visit" href={platform.url} target="_blank" rel="noopener">
-            Visit {platform.name} →
-          </a>
-        </article>
-      ))
-    }
-  </div>
+    <span class="creator-stats">
+      {
+        snapshot.map((stat) => (
+          <span class="creator-stat">
+            <span class="value">{stat.value}</span>
+            <span class="label">{stat.label}</span>
+          </span>
+        ))
+      }
+    </span>
 
-  <h3 style="font-size: 1.6rem; margin-top: 2.6rem;">Top content</h3>
-  <p class="lede" style="margin-top: 0.4rem;">
-    The posts that travelled, and what they signal about fit.
-  </p>
-  <div class="top-content" aria-label="Top performing posts">
-    {
-      mediaKit.topContent.map((post) => (
-        <a class="panel content-card" href={post.url} target="_blank" rel="noopener">
-          <span class="tag">{post.tag}</span>
-          <p class="views">
-            {post.views} <small>views · {post.platform}</small>
-          </p>
-          <p class="title">{post.title}</p>
-          <p class="engagement">{post.engagement}</p>
-        </a>
-      ))
-    }
-  </div>
-  <p class="metrics-note">{mediaKit.note}</p>
+    <span class="creator-videos">
+      {
+        topThree.map((post, i) => (
+          <span class="video-card" style={`background: ${gradients[i]}`}>
+            <span class="video-platform">{post.platform}</span>
+            <span class="video-play" aria-hidden="true">▶</span>
+            <span class="video-title">{post.title}</span>
+            <span class="video-views">{post.views} views</span>
+          </span>
+        ))
+      }
+    </span>
 
-  <div class="grid pillars">
-    {
-      mediaKit.pillars.map((pillar) => (
-        <article class="panel pillar">
-          <h3>{pillar.title}</h3>
-          <p>{pillar.body}</p>
-        </article>
-      ))
-    }
-  </div>
-
-  <article class="panel work-with-me">
-    <h3>Work with me</h3>
-    <p>
-      Open to ministry partnerships, campus events, and faith-based brand
-      collaborations. If you're building something that points people to Christ,
-      let's talk.
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href={`mailto:${site.email}`}>Email me</a>
-      <a class="btn" href={site.links.linkedin} target="_blank" rel="noopener">
-        LinkedIn
-      </a>
-    </div>
-  </article>
+    <span class="creator-cta">Open the media kit →</span>
+    <span class="metrics-note">{mediaKit.note}</span>
+  </a>
 </section>
+
+<style>
+  .creator-summary {
+    display: block;
+    margin-top: 2.2rem;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .creator-summary:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-bright);
+    box-shadow: 0 24px 54px rgba(84, 64, 28, 0.16);
+  }
+  .creator-pill {
+    display: inline-block;
+    font-family: var(--font-head);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff8f2;
+    background: var(--accent);
+    padding: 0.32rem 0.85rem;
+    border-radius: 999px;
+  }
+  .creator-heading {
+    display: block;
+    font-family: var(--font-head);
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-top: 1rem;
+    max-width: 22ch;
+  }
+  .creator-lede {
+    display: block;
+    color: var(--muted);
+    font-size: 1.08rem;
+    max-width: 62ch;
+    margin-top: 0.8rem;
+  }
+  .creator-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.6rem;
+    margin-top: 1.6rem;
+  }
+  .creator-stat .value {
+    display: block;
+    font-family: var(--font-head);
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .creator-stat .label {
+    display: block;
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-top: 0.3rem;
+  }
+  .creator-videos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin-top: 1.8rem;
+  }
+  @media (max-width: 760px) {
+    .creator-videos { grid-template-columns: 1fr; }
+    .video-card { aspect-ratio: 16 / 9 !important; }
+  }
+  .video-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 9 / 16;
+    max-height: 430px;
+    width: 100%;
+    border-radius: 16px;
+    padding: 1.1rem;
+    color: #fffdf6;
+    overflow: hidden;
+    box-shadow: inset 0 -70px 70px rgba(20, 16, 8, 0.38), 0 14px 30px rgba(84, 64, 28, 0.18);
+  }
+  .video-platform {
+    align-self: flex-start;
+    font-family: var(--font-head);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(23, 21, 18, 0.42);
+    padding: 0.26rem 0.7rem;
+    border-radius: 999px;
+  }
+  .video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    padding-left: 4px;
+    color: #171512;
+    background: rgba(255, 253, 246, 0.92);
+    border-radius: 50%;
+    box-shadow: 0 10px 26px rgba(20, 16, 8, 0.35);
+  }
+  .video-title {
+    margin-top: auto;
+    font-weight: 600;
+    line-height: 1.4;
+    text-shadow: 0 1px 8px rgba(20, 16, 8, 0.55);
+  }
+  .video-views {
+    font-family: var(--font-head);
+    font-weight: 700;
+    margin-top: 0.45rem;
+    text-shadow: 0 1px 8px rgba(20, 16, 8, 0.55);
+  }
+  .creator-cta {
+    display: inline-block;
+    margin-top: 1.8rem;
+    font-family: var(--font-head);
+    font-weight: 600;
+    color: #fff8f2;
+    background: var(--accent);
+    padding: 0.8rem 1.5rem;
+    border-radius: 999px;
+  }
+  .creator-summary:hover .creator-cta { background: #c24336; }
+  .creator-summary .metrics-note { display: block; margin-top: 1rem; }
+</style>

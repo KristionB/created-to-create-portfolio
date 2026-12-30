@@ -92,8 +92,13 @@
       if (reduced) draw(0);
     };
 
-    // Fade in after the hero so the headline stays clean.
+    // Fade in after the hero so the headline stays clean. Pages without
+    // the illustrated hero (e.g. /media-kit/) show the fish right away.
     const updateOpacity = () => {
+      if (window.location.pathname !== "/") {
+        canvas.style.opacity = "1";
+        return;
+      }
       const fade = Math.min(
         1,
         Math.max(0, window.scrollY / (window.innerHeight * 0.75)),
