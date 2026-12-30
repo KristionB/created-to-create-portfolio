@@ -6,14 +6,6 @@ import { site } from "../data/site";
 
 const maxViews = Math.max(...mediaKit.platforms.map((p) => p.trackedViews));
 const collabSubject = encodeURIComponent("Collaboration with Kristion Bivens");
-const gradients = [
-  "linear-gradient(160deg, #2f5d3a 0%, #7fae7a 58%, #e8cf9a 130%)",
-  "linear-gradient(160deg, #8a3324 0%, #d24b3e 58%, #e8a87c 130%)",
-  "linear-gradient(160deg, #5c4a1f 0%, #c9a24f 58%, #f3e2b8 130%)",
-  "linear-gradient(160deg, #31456b 0%, #7d9cc4 58%, #dfe8f5 130%)",
-  "linear-gradient(160deg, #4a3a5c 0%, #9a86b8 58%, #e6ddf2 130%)",
-  "linear-gradient(160deg, #6b3a2a 0%, #c98a5a 58%, #f3dfc8 130%)",
-];
 ---
 
 <Layout
@@ -160,15 +152,15 @@ const gradients = [
       </p>
       <div class="mk-top-grid">
         {
-          mediaKit.topContent.map((post, i) => (
+          mediaKit.topContent.map((post) => (
             <a
               class="mk-video-card"
               href={post.url}
               target="_blank"
               rel="noopener"
-              style={`background: ${gradients[i % gradients.length]}`}
               aria-label={`${post.title}, ${post.views} views on ${post.platform}`}
             >
+              <img class="mk-video-thumb" src={post.thumbnail} alt={post.title} loading="lazy" width="540" height="960" />
               <span class="video-platform">{post.platform}</span>
               <span class="tag mk-tag">{post.tag}</span>
               <span class="video-play" aria-hidden="true">▶</span>
@@ -373,6 +365,23 @@ const gradients = [
     transition: transform 0.15s ease;
   }
   .mk-video-card:hover { transform: translateY(-4px); }
+  .mk-video-thumb {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mk-video-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(20,16,8,0.18), transparent 32%, transparent 52%, rgba(20,16,8,0.74));
+  }
+  .mk-video-card .video-platform, .mk-video-card .mk-tag,
+  .mk-video-card .video-title, .mk-video-card .video-views,
+  .mk-video-card .video-engagement { position: relative; z-index: 1; }
+  .mk-video-card .video-play { z-index: 1; }
   .video-platform {
     align-self: flex-start;
     font-family: var(--font-head);

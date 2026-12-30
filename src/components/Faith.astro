@@ -4,11 +4,6 @@ import { site } from "../data/site";
 
 const topThree = mediaKit.topContent.slice(0, 3);
 const snapshot = mediaKit.snapshot.slice(0, 3);
-const gradients = [
-  "linear-gradient(160deg, #2f5d3a 0%, #7fae7a 58%, #e8cf9a 130%)",
-  "linear-gradient(160deg, #8a3324 0%, #d24b3e 58%, #e8a87c 130%)",
-  "linear-gradient(160deg, #5c4a1f 0%, #c9a24f 58%, #f3e2b8 130%)",
-];
 ---
 
 <section class="section" id="faith" aria-labelledby="faith-heading">
@@ -45,8 +40,9 @@ const gradients = [
 
     <span class="creator-videos">
       {
-        topThree.map((post, i) => (
-          <span class="video-card" style={`background: ${gradients[i]}`}>
+        topThree.map((post) => (
+          <span class="video-card">
+            <img class="video-thumb" src={post.thumbnail} alt={post.title} loading="lazy" width="540" height="960" />
             <span class="video-platform">{post.platform}</span>
             <span class="video-play" aria-hidden="true">▶</span>
             <span class="video-title">{post.title}</span>
@@ -145,6 +141,21 @@ const gradients = [
     overflow: hidden;
     box-shadow: inset 0 -70px 70px rgba(20, 16, 8, 0.38), 0 14px 30px rgba(84, 64, 28, 0.18);
   }
+  .video-thumb {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .video-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(20,16,8,0.18), transparent 32%, transparent 55%, rgba(20,16,8,0.72));
+  }
+  .video-platform, .video-title, .video-views { position: relative; z-index: 1; }
+  .video-play { z-index: 1; }
   .video-platform {
     align-self: flex-start;
     font-family: var(--font-head);

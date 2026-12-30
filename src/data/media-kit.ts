@@ -59,6 +59,7 @@ export const mediaKit = {
       engagement: "504 likes · 18 saves · 7 shares",
       tag: "Campus ministry",
       url: "https://www.tiktok.com/@theekristionbivens/video/7621651383485238541",
+      thumbnail: "/thumbs/tiktok-roar-leave.webp",
     },
     {
       views: "5,911",
@@ -67,6 +68,7 @@ export const mediaKit = {
       engagement: "348 likes · 22 saves",
       tag: "Campus ministry",
       url: "https://www.tiktok.com/@theekristionbivens/video/7629821928819248398",
+      thumbnail: "/thumbs/tiktok-roar-next.webp",
     },
     {
       views: "2,032",
@@ -75,6 +77,7 @@ export const mediaKit = {
       engagement: "11 reposts",
       tag: "Bible teaching",
       url: "https://www.instagram.com/kristionbivens/reel/DX9hCXBgdHm/",
+      thumbnail: "/thumbs/ig-struggle.webp",
     },
     {
       views: "1,810",
@@ -83,6 +86,7 @@ export const mediaKit = {
       engagement: "24 comments · most-discussed",
       tag: "Gospel encouragement",
       url: "https://www.instagram.com/kristionbivens/reel/DU6u475gJvm/",
+      thumbnail: "/thumbs/ig-jesus-gospel.webp",
     },
     {
       views: "1,648",
@@ -91,6 +95,7 @@ export const mediaKit = {
       engagement: "223 likes · 40 saves · most-saved",
       tag: "Devotional encouragement",
       url: "https://www.tiktok.com/@theekristionbivens/video/7615410576105213198",
+      thumbnail: "/thumbs/tiktok-doubt.webp",
     },
     {
       views: "1,481",
@@ -99,6 +104,7 @@ export const mediaKit = {
       engagement: "14 reposts · most-shared",
       tag: "Bible teaching",
       url: "https://www.instagram.com/kristionbivens/reel/Df-AUGcNyRw/",
+      thumbnail: "/thumbs/ig-faith-habits.webp",
     },
   ],
   pillars: [
