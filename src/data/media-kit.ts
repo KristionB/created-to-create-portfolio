@@ -48,7 +48,7 @@ export const mediaKit = {
       ],
       trackedViews: 19642,
       blurb:
-        "Breakout campus-ministry reach, with top videos travel far beyond the follower count.",
+        "Breakout campus-ministry reach, with top videos traveling far beyond the follower count.",
     },
   ],
   topContent: [
