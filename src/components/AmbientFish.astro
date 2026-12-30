@@ -1,0 +1,258 @@
+---
+/**
+ * Ambient background: a fixed, full-page canvas of small shoal fish
+ * swimming slowly behind the content, separate from the information
+ * layer. Inspired by the interactive particle background at
+ * theaaliyankhan.com, translated to this site: instead of particles,
+ * small fish in muted teal, sage, dusty coral, amber, and ink drift in
+ * loose schools on the cream ground. The cursor acts as a predator:
+ * fish dart out of a repulsion bubble and ease back after it passes.
+ * No connecting lines, no trails.
+ *
+ * Readability first: the canvas sits behind everything (z-index 0),
+ * fades in only after the hero, and content panels are translucent
+ * cream with a slight blur. Decorative only (aria-hidden,
+ * pointer-events none). Pauses when the tab is hidden; reduced motion
+ * gets a static scattering of fish.
+ */
+---
+
+<canvas id="ambient-fish" aria-hidden="true"></canvas>
+
+<script>
+  type AmbientFish = {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    size: number;
+    color: string;
+    alpha: number;
+    phase: number;
+    school: number;
+    wander: number;
+  };
+
+  const COLORS = ["#4f7d7a", "#7d9b76", "#c97b63", "#c19a4b", "#3a3f3a"];
+
+  const canvas = document.getElementById(
+    "ambient-fish",
+  ) as HTMLCanvasElement | null;
+
+  if (canvas) {
+    const ctx = canvas.getContext("2d")!;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+
+    let width = 0;
+    let height = 0;
+    let fish: AmbientFish[] = [];
+    let raf = 0;
+    let running = false;
+    const pointer = { x: -9999, y: -9999, active: false };
+
+    const fishCount = () => {
+      const area = width * height;
+      if (width < 640) return 42;
+      return Math.round(Math.min(115, Math.max(70, area / 16000)));
+    };
+
+    const buildFish = () => {
+      const count = fishCount();
+      fish = Array.from({ length: count }, (_, i) => {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.25 + Math.random() * 0.35;
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 10 + Math.random() * 12,
+          color: COLORS[i % COLORS.length],
+          alpha: 0.16 + Math.random() * 0.3,
+          phase: Math.random() * Math.PI * 2,
+          school: i % 3,
+          wander: Math.random() * Math.PI * 2,
+        };
+      });
+    };
+
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildFish();
+      if (reduced) draw(0);
+    };
+
+    // Fade in after the hero so the headline stays clean.
+    const updateOpacity = () => {
+      const fade = Math.min(
+        1,
+        Math.max(0, window.scrollY / (window.innerHeight * 0.75)),
+      );
+      canvas.style.opacity = String(fade);
+    };
+
+    const drawFish = (f: AmbientFish, now: number) => {
+      const len = f.size;
+      const wid = len * 0.34;
+      const angle = Math.atan2(f.vy, f.vx);
+      // Tail wiggle: faster when the fish is moving faster.
+      const speed = Math.hypot(f.vx, f.vy);
+      const wiggle =
+        Math.sin(now * (0.006 + speed * 0.004) + f.phase) * wid * 0.55;
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.rotate(angle);
+      ctx.globalAlpha = f.alpha;
+      ctx.fillStyle = f.color;
+      ctx.beginPath();
+      ctx.moveTo(len * 0.55, 0);
+      ctx.quadraticCurveTo(len * 0.1, -wid, -len * 0.32, -wid * 0.45);
+      ctx.lineTo(-len * 0.32, wid * 0.45);
+      ctx.quadraticCurveTo(len * 0.1, wid, len * 0.55, 0);
+      ctx.moveTo(-len * 0.3, 0);
+      ctx.lineTo(-len * 0.62, -wid * 0.95 + wiggle);
+      ctx.lineTo(-len * 0.48, wiggle * 0.4);
+      ctx.lineTo(-len * 0.62, wid * 0.95 + wiggle);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    };
+
+    const draw = (now: number) => {
+      ctx.clearRect(0, 0, width, height);
+      for (const f of fish) drawFish(f, now);
+      ctx.globalAlpha = 1;
+    };
+
+    const step = (now: number, dt: number) => {
+      // Three loose schools whose centers drift on slow lissajous paths.
+      const centers = [0, 1, 2].map((s) => ({
+        x:
+          width *
+          (0.5 + 0.34 * Math.sin(now * 0.00007 + s * 2.1)),
+        y:
+          height *
+          (0.5 + 0.34 * Math.cos(now * 0.00009 + s * 1.7)),
+      }));
+      for (const f of fish) {
+        // Wander: heading noise.
+        f.wander += (Math.random() - 0.5) * 0.06;
+        let ax = Math.cos(f.wander) * 0.012;
+        let ay = Math.sin(f.wander) * 0.012;
+        // Loose schooling: gentle pull toward the school center,
+        // stronger the farther away the fish strays.
+        const c = centers[f.school];
+        const cdx = c.x - f.x;
+        const cdy = c.y - f.y;
+        const cdist = Math.hypot(cdx, cdy) || 1;
+        const pull = Math.min(0.03, cdist / 30000);
+        ax += (cdx / cdist) * pull;
+        ay += (cdy / cdist) * pull;
+        // Predator bubble: dart away, then ease back.
+        if (pointer.active) {
+          const pdx = f.x - pointer.x;
+          const pdy = f.y - pointer.y;
+          const pdist = Math.hypot(pdx, pdy);
+          const radius = 120;
+          if (pdist > 0.1 && pdist < radius) {
+            const force = (1 - pdist / radius) * 0.55;
+            ax += (pdx / pdist) * force;
+            ay += (pdy / pdist) * force;
+          }
+        }
+        f.vx = (f.vx + ax * dt) * 0.985;
+        f.vy = (f.vy + ay * dt) * 0.985;
+        // Keep a calm cruising speed band.
+        const speed = Math.hypot(f.vx, f.vy) || 0.001;
+        const clamped = Math.min(2.4, Math.max(0.22, speed));
+        f.vx = (f.vx / speed) * clamped;
+        f.vy = (f.vy / speed) * clamped;
+        f.x += f.vx * dt;
+        f.y += f.vy * dt;
+        // Wrap edges with a margin so fish re-enter smoothly.
+        const m = 32;
+        if (f.x < -m) f.x = width + m;
+        if (f.x > width + m) f.x = -m;
+        if (f.y < -m) f.y = height + m;
+        if (f.y > height + m) f.y = -m;
+      }
+    };
+
+    const start = () => {
+      if (running || reduced) return;
+      running = true;
+      let last = performance.now();
+      const frame = (now: number) => {
+        if (!running) return;
+        const dt = Math.min(2.2, (now - last) / 16.667);
+        last = now;
+        step(now, dt);
+        draw(now);
+        raf = requestAnimationFrame(frame);
+      };
+      raf = requestAnimationFrame(frame);
+    };
+
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(raf);
+    };
+
+    resize();
+    updateOpacity();
+    window.addEventListener("scroll", updateOpacity, { passive: true });
+
+    let resizeTimer = 0;
+    window.addEventListener("resize", () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 180);
+    });
+
+    if (!reduced) {
+      if (finePointer) {
+        window.addEventListener(
+          "pointermove",
+          (e) => {
+            if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+            pointer.active = true;
+          },
+          { passive: true },
+        );
+        document.documentElement.addEventListener("pointerleave", () => {
+          pointer.active = false;
+          pointer.x = -9999;
+          pointer.y = -9999;
+        });
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stop();
+        else start();
+      });
+      start();
+    }
+  }
+</script>
+
+<style>
+  #ambient-fish {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+</style>

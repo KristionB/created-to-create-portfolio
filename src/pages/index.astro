@@ -1,7 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Brusha from "../components/ui/brusha-illustration-studio-hero";
-import AuroraTransition from "../components/AuroraTransition.astro";
 import ShoalTransition from "../components/ShoalTransition.astro";
 import About from "../components/About.astro";
 import Work from "../components/Work.astro";
@@ -27,7 +26,7 @@ import Footer from "../components/Footer.astro";
           height: 650,
         }}
         navLinks={[
-          { label: "Work", href: "#work" },
+          { label: "Projects", href: "#projects" },
           { label: "Experience", href: "#experience" },
           { label: "Faith", href: "#faith" },
           { label: "Contact", href: "#contact" },
@@ -40,14 +39,15 @@ import Footer from "../components/Footer.astro";
             "Seeking Spring and Summer 2027 internships and co-ops.",
           ],
           navCta: { label: "Contact", href: "#contact" },
-          primaryCta: { label: "See the work", href: "#work" },
+          primaryCta: { label: "See the projects", href: "#projects" },
           secondaryCta: { label: "Résumé", href: "/kristion-bivens-resume.pdf" },
         }}
       />
     </div>
-    <AuroraTransition />
+    <div class="hero-fade" aria-hidden="true"></div>
+    <ShoalTransition word="ABOUT" />
     <About />
-    <ShoalTransition word="WORK" />
+    <ShoalTransition word="PROJECTS" />
     <Work />
     <ShoalTransition word="EXPERIENCE" />
     <Experience />

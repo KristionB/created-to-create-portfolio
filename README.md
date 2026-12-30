@@ -1,8 +1,9 @@
 # Created to Create — Kristion Bivens Portfolio
 
-A single-page cinematic portfolio: Astro (static) + a vanilla WebGL particle
-journey (dust → cross → bust → aperture → Handshake H → constellation →
-cross with embers → settling dust). No database, no backend.
+A single-page portfolio: Astro (static) with an illustrated Brusha hero,
+Shoal fish section transitions (About, Projects, Experience, Faith, Contact),
+and a fixed ambient small-fish background behind translucent cream panels.
+No database, no backend. Live at https://kristionbivens.pages.dev/.
 
 > **Status:** built locally, **not deployed**. Deploy only after Kristion
 > explicitly approves. Domain `kristionbivens.dev` is being claimed via the
@@ -85,11 +86,11 @@ Planned host: Cloudflare Pages (free tier), connected to the GitHub repo.
 
 ```
 src/
-  components/   Header, Hero, About, Work, Experience, Toolkit, Faith, Contact, Footer
+  components/   About, Work (Projects), Experience, Toolkit, Faith, Contact,
+                Footer, ShoalTransition, AmbientFish, ui/ (Brusha hero)
   data/         site.ts, work.ts, media-kit.ts  ← edit content here
-  layouts/      Layout.astro (meta/OG/JSON-LD, particle boot)
+  layouts/      Layout.astro (meta/OG/JSON-LD, ambient fish background)
   pages/        index.astro
-  scripts/      particles.ts (WebGL engine)
   styles/       global.css (palette/type tokens + components)
 public/         portrait.webp, kristion-bivens-resume.pdf, og.png, favicon.svg, robots.txt
 ```

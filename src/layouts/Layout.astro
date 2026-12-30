@@ -13,6 +13,7 @@ import "@fontsource/figtree/latin-700.css";
 import "../styles/global.css";
 import "../styles/hero.css";
 import { site } from "../data/site";
+import AmbientFish from "../components/AmbientFish.astro";
 
 const title = `${site.name}: ${site.headline}`;
 const description =
@@ -67,19 +68,7 @@ const personSchema = {
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="poster" aria-hidden="true"></div>
-    <canvas id="particles" aria-hidden="true"></canvas>
+    <AmbientFish />
     <slot />
-    <script>
-      // Progressive enhancement: let static HTML paint first, then start
-      // the particle engine when the browser is idle.
-      const boot = () =>
-        import("../scripts/particles").then((m) => m.initParticles());
-      if ("requestIdleCallback" in window) {
-        requestIdleCallback(boot, { timeout: 1200 });
-      } else {
-        setTimeout(boot, 60);
-      }
-    </script>
   </body>
 </html>

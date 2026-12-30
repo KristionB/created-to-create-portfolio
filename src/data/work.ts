@@ -1,5 +1,5 @@
 /**
- * Selected work, experience, and toolkit.
+ * Projects, experience, and toolkit.
  * Only verified facts belong here — no invented projects, metrics, or links.
  */
 

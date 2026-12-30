@@ -3,9 +3,10 @@ import { project } from "../data/work";
 import { site } from "../data/site";
 ---
 
-<section class="section" id="work" data-j="4" aria-labelledby="work-heading">
-  <p class="kicker">02 · Selected Work</p>
-  <h2 id="work-heading">{project.title}</h2>
+<section class="section" id="projects" aria-labelledby="projects-heading">
+  <span id="work" class="anchor-alias" aria-hidden="true"></span>
+  <p class="kicker">02 · Projects</p>
+  <h2 id="projects-heading">{project.title}</h2>
   <p class="meta-line">{project.category} · {project.tool}</p>
   <p class="lede">{project.summary}</p>
   <div class="grid case-grid">
