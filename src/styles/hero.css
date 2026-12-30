@@ -33,3 +33,35 @@
 [data-slot="brusha"] .lm-nav-link {
   color: #121212;
 }
+
+/* Nav links always visible, dark ink on cream, at every width. */
+[data-slot="brusha"] .lm-nav-link {
+  color: #121212 !important;
+  opacity: 1 !important;
+}
+[data-slot="brusha"] nav[aria-label="Primary"] {
+  display: block !important;
+}
+@media (max-width: 640px) {
+  [data-slot="brusha"] header {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  [data-slot="brusha"] header nav[aria-label="Primary"] {
+    order: 3;
+    width: 100%;
+  }
+}
+
+/* Meadow-to-midnight transition so the light hero flows into the dark page:
+   cream sky, meadow green, then the site's near-black with a gold glow. */
+.hero-transition {
+  height: clamp(120px, 22vh, 220px);
+  margin-top: -2px;
+  background:
+    radial-gradient(ellipse 55% 90% at 72% 110%, rgba(212, 181, 116, 0.22), transparent 65%),
+    linear-gradient(to bottom, #f8f6f1 0%, #dfe8d8 18%, #7fae7a 38%, #2f6b44 58%, #14261b 78%, #08090b 100%);
+}
+html {
+  scroll-padding-top: 24px;
+}

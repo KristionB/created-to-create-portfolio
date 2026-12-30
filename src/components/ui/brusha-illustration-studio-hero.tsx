@@ -2015,8 +2015,8 @@ const HeroNavbar = () => {
 
       {/* Links sit on the right, just before the Get in touch button */}
       <div className='flex items-center gap-2.5 md:gap-[max(24px,calc(2.9*var(--u)))]'>
-        <nav aria-label='Primary' className='hidden min-[560px]:block'>
-          <ul className='lm-nav-list flex items-center gap-[max(24px,calc(2.9*var(--u)))] text-[max(14px,calc(0.97*var(--u)))] font-medium'>
+        <nav aria-label='Primary' className='block'>
+          <ul className='lm-nav-list flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] font-semibold sm:gap-x-6 sm:text-[15px] md:gap-x-[max(24px,calc(2.9*var(--u)))]'>
             {NAV_LINKS.map((link, i) => (
               <li
                 key={link.label}
@@ -2050,7 +2050,7 @@ const HeroNavbar = () => {
           aria-controls='lm-mobile-menu'
           onClick={handleToggle}
           style={revealStyle({ delay: NAV_INTRO.cta, y: 5, duration: 0.45 })}
-          className='lm-enter border-lm-ink/15 text-lm-ink flex size-10 shrink-0 items-center justify-center rounded-full border min-[560px]:hidden'
+          className='lm-enter border-lm-ink/15 text-lm-ink flex size-10 shrink-0 items-center justify-center rounded-full border hidden'
         >
           {open ? <X aria-hidden className='size-[18px]' /> : <Menu aria-hidden className='size-[18px]' />}
         </button>
