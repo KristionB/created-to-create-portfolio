@@ -137,9 +137,9 @@ const { word } = Astro.props;
     }
 
     fishCount() {
-      if (this.width < 640) return 430;
-      if (this.width < 1024) return 650;
-      return 860;
+      if (this.width < 640) return 560;
+      if (this.width < 1024) return 850;
+      return 1150;
     }
 
     /** Sample the word's letterforms as target points. */
@@ -281,7 +281,7 @@ const { word } = Astro.props;
           const pdx = f.x - px;
           const pdy = f.y - py;
           const pdist = Math.hypot(pdx, pdy);
-          const radius = 115;
+          const radius = 78;
           if (pdist > 0.1 && pdist < radius) {
             const force = (1 - pdist / radius) * 1.5;
             ax += (pdx / pdist) * force;
