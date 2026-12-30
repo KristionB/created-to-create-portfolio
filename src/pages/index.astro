@@ -1,7 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Header from "../components/Header.astro";
-import Hero from "../components/Hero.astro";
+import Brusha from "../components/ui/brusha-illustration-studio-hero";
 import About from "../components/About.astro";
 import Work from "../components/Work.astro";
 import Experience from "../components/Experience.astro";
@@ -12,9 +11,38 @@ import Footer from "../components/Footer.astro";
 ---
 
 <Layout>
-  <Header />
   <main id="main">
-    <Hero />
+    <div id="top">
+      <Brusha
+        client:load
+        brand="Kristion"
+        logo={{ src: "/wordmark.png", alt: "Kristion", width: 645, height: 134 }}
+        girl={{
+          src: "/hero-character.webp",
+          hoverSrc: "/hero-character-hover.webp",
+          alt: "Illustrated Kristion sitting and looking up, wearing an orange sweater and blue pants",
+          width: 583,
+          height: 650,
+        }}
+        navLinks={[
+          { label: "Work", href: "#work" },
+          { label: "Experience", href: "#experience" },
+          { label: "Faith", href: "#faith" },
+          { label: "Contact", href: "#contact" },
+        ]}
+        copy={{
+          headline: ["Created to", "create."],
+          description: [
+            "I'm Kristion Bivens, an Information Systems student at Kennesaw State University",
+            "building with AI and business technology, faith and purpose.",
+            "Seeking Spring and Summer 2027 internships and co-ops.",
+          ],
+          navCta: { label: "Contact", href: "#contact" },
+          primaryCta: { label: "See the work", href: "#work" },
+          secondaryCta: { label: "Résumé", href: "/kristion-bivens-resume.pdf" },
+        }}
+      />
+    </div>
     <About />
     <Work />
     <Experience />

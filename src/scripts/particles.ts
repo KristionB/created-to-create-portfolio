@@ -499,7 +499,7 @@ export function initParticles(): void {
   measure();
 
   function scrollJourney(): number {
-    if (!points.length) return 2;
+    if (!points.length) return 3;
     const centerY = window.scrollY + viewH / 2;
     if (centerY <= points[0].y) return points[0].j;
     for (let i = 1; i < points.length; i++) {
@@ -514,14 +514,10 @@ export function initParticles(): void {
     return points[points.length - 1].j;
   }
 
-  function introJourney(now: number): number {
-    if (reducedMotion) return 2;
-    const t = (now - startTime) / 1000;
-    if (t < 0.4) return 0;
-    if (t < 1.9) return easeInOut((t - 0.4) / 1.5); // dust → cross
-    if (t < 2.4) return 1; // hold the cross
-    if (t < 4.0) return 1 + easeInOut((t - 2.4) / 1.6); // cross → bust
-    return 2;
+  function introJourney(_now: number): number {
+    // The illustrated hero replaced the particle bust, so the journey now
+    // starts at About's quiet dust (3); no intro morph over the hero.
+    return 3;
   }
 
   function render(now: number) {
@@ -545,7 +541,7 @@ export function initParticles(): void {
     const pTo = place(shapes[Math.min(seg + 1, shapes.length - 1)]);
 
     // Pointer parting only near hero / experience / faith shapes.
-    const partingZones = [2, 5, 7];
+    const partingZones = [5, 7];
     const zoneProximity = Math.max(
       ...partingZones.map((z) => clamp(1 - Math.abs(journey - z), 0, 1)),
     );
@@ -554,11 +550,14 @@ export function initParticles(): void {
     headLeanTarget = reducedMotion || !pointer.active
       ? 0
       : clamp((pointer.x - pFrom[0]) * 0.07, -0.09, 0.09) *
-        clamp(1 - Math.abs(journey - 2), 0, 1);
+        0;
     headLean += (headLeanTarget - headLean) * 0.05;
 
     const ember = clamp(1 - Math.abs(journey - 7), 0, 1);
 
+    canvas!.style.opacity = String(
+      clamp(window.scrollY / Math.max(1, viewH * 0.65), 0, 1),
+    );
     gl!.clear(gl!.COLOR_BUFFER_BIT);
     gl!.uniform1f(uniforms.uMorph, morph);
     gl!.uniform1f(uniforms.uTime, reducedMotion ? 0 : (now - startTime) / 1000);

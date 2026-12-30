@@ -1,0 +1,27 @@
+/* Brusha hero: Tailwind theme + utilities only (no preflight, so the rest of
+   the site keeps its own global styles). The component's own BLOCK_CSS carries
+   its theme tokens and custom classes. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Scoped resets the component expects from preflight, kept inside the hero so
+   global dark-theme rules (gold links etc.) do not leak into the light hero. */
+[data-slot="brusha"] a {
+  color: inherit;
+  text-decoration: none;
+}
+[data-slot="brusha"] ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-slot="brusha"] button {
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+[data-slot="brusha"] h1,
+[data-slot="brusha"] p {
+  margin: 0;
+}
