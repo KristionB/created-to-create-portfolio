@@ -25,3 +25,7 @@
 [data-slot="brusha"] p {
   margin: 0;
 }
+
+[data-slot="brusha"] {
+  color: #121212;
+}

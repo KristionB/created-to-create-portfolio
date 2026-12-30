@@ -140,8 +140,8 @@ const INTRO = {
 // Cursor follow for the sun's eyes (mouse/trackpad only); hover reactions live in hover-motion.ts
 const GAZE = {
   // Max travel of the sun's eyes, in its own SVG units
-  sunEyeX: 7,
-  sunEyeY: 4,
+  sunEyeX: 14,
+  sunEyeY: 8,
 
   // Overdamped: no overshoot
   eyeSpring: { stiffness: 170, damping: 26, mass: 0.6 }
