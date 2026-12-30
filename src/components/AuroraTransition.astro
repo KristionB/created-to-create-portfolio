@@ -14,13 +14,13 @@
 
 // Deterministic sparkle field: angle, distance, size, delay, tint.
 const tints = ["#c9a24f", "#d24b3e", "#5f8f5a", "#e8cf9a"];
-const sparks = Array.from({ length: 28 }, (_, i) => {
-  const angle = (i / 28) * Math.PI * 2 + (i % 5) * 0.13;
-  const dist = 120 + ((i * 67) % 260);
+const sparks = Array.from({ length: 44 }, (_, i) => {
+  const angle = (i / 44) * Math.PI * 2 + (i % 5) * 0.13;
+  const dist = 160 + ((i * 67) % 380);
   return {
     dx: Math.round(Math.cos(angle) * dist),
     dy: Math.round(Math.sin(angle) * dist * 0.72),
-    size: 3 + (i % 4) * 2,
+    size: 5 + (i % 4) * 3,
     delay: (i % 7) * 0.06,
     tint: tints[i % tints.length],
   };
@@ -79,7 +79,7 @@ const sparks = Array.from({ length: 28 }, (_, i) => {
     position: relative;
     z-index: 2;
     /* Overlap the hero's grass so it dissolves into cream, no hard stripe. */
-    margin-top: clamp(-150px, -18vh, -90px);
+    margin-top: clamp(-190px, -24vh, -120px);
     min-height: max(78vh, 560px);
     display: grid;
     place-items: center;
@@ -88,18 +88,20 @@ const sparks = Array.from({ length: 28 }, (_, i) => {
     background: linear-gradient(
       to bottom,
       rgba(248, 246, 241, 0) 0%,
-      rgba(248, 246, 241, 0.82) 16%,
-      #f8f6f1 30%,
+      rgba(248, 246, 241, 0.55) 22%,
+      #f8f6f1 42%,
       #f8f6f1 100%
     );
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 84%, transparent 100%);
   }
 
   /* Diffused aurora ribbons drifting slowly (transform only). */
   .aurora-ribbons {
     position: absolute;
     inset: -25% -15%;
-    filter: blur(56px) saturate(1.15);
-    opacity: 0.55;
+    filter: blur(34px) saturate(1.7);
+    opacity: 0.95;
     -webkit-mask-image: linear-gradient(
       to bottom,
       transparent 4%,
@@ -120,9 +122,9 @@ const sparks = Array.from({ length: 28 }, (_, i) => {
     background: repeating-linear-gradient(
       102deg,
       transparent 0 90px,
-      rgba(95, 143, 90, 0.5) 150px,
-      rgba(201, 162, 79, 0.42) 230px,
-      rgba(210, 75, 62, 0.34) 310px,
+      rgba(62, 122, 72, 0.85) 150px,
+      rgba(201, 162, 79, 0.8) 230px,
+      rgba(210, 75, 62, 0.7) 310px,
       transparent 420px
     );
     animation: aurora-drift-a 22s ease-in-out infinite alternate;
@@ -131,9 +133,9 @@ const sparks = Array.from({ length: 28 }, (_, i) => {
     background: repeating-linear-gradient(
       78deg,
       transparent 0 130px,
-      rgba(232, 207, 154, 0.55) 210px,
-      rgba(127, 174, 122, 0.45) 300px,
-      rgba(210, 75, 62, 0.26) 390px,
+      rgba(232, 184, 96, 0.85) 210px,
+      rgba(84, 150, 92, 0.8) 300px,
+      rgba(210, 75, 62, 0.6) 390px,
       transparent 520px
     );
     animation: aurora-drift-b 28s ease-in-out infinite alternate;
@@ -158,7 +160,7 @@ const sparks = Array.from({ length: 28 }, (_, i) => {
     transform: translate(-50%, -50%);
     border-radius: 50%;
     background:
-      radial-gradient(circle, rgba(255, 252, 240, 0.98) 0%, rgba(255, 240, 205, 0.85) 26%, rgba(232, 207, 154, 0.42) 52%, rgba(210, 75, 62, 0.14) 72%, transparent 78%);
+      radial-gradient(circle, #ffffff 0%, rgba(255, 250, 225, 1) 14%, rgba(255, 226, 160, 0.95) 30%, rgba(232, 184, 96, 0.65) 52%, rgba(210, 75, 62, 0.32) 72%, transparent 82%);
     opacity: 0.9;
   }
   .aurora-transition.is-lit .burst-core {
@@ -181,14 +183,14 @@ const sparks = Array.from({ length: 28 }, (_, i) => {
     border-radius: 50%;
     background: repeating-conic-gradient(
       from 0deg,
-      rgba(201, 162, 79, 0.2) 0deg 3deg,
+      rgba(201, 140, 40, 0.5) 0deg 3deg,
       transparent 3deg 14deg,
-      rgba(210, 75, 62, 0.13) 14deg 17deg,
+      rgba(210, 75, 62, 0.38) 14deg 17deg,
       transparent 17deg 30deg
     );
     -webkit-mask-image: radial-gradient(circle, transparent 8%, black 30%, transparent 68%);
     mask-image: radial-gradient(circle, transparent 8%, black 30%, transparent 68%);
-    opacity: 0.5;
+    opacity: 0.85;
   }
   .aurora-transition.is-lit .burst-rays {
     animation: burst-rays 2.8s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -196,7 +198,7 @@ const sparks = Array.from({ length: 28 }, (_, i) => {
   @keyframes burst-rays {
     0% { transform: translate(-50%, -50%) scale(0.15) rotate(0deg); opacity: 0; }
     25% { opacity: 0.95; }
-    100% { transform: translate(-50%, -50%) scale(1) rotate(14deg); opacity: 0.5; }
+    100% { transform: translate(-50%, -50%) scale(1) rotate(14deg); opacity: 0.85; }
   }
 
   .burst-sparks {
@@ -215,7 +217,7 @@ const sparks = Array.from({ length: 28 }, (_, i) => {
     margin: calc(var(--size) / -2);
     border-radius: 50%;
     background: var(--tint);
-    box-shadow: 0 0 12px 2px var(--tint);
+    box-shadow: 0 0 18px 4px var(--tint);
     opacity: 0;
   }
   .aurora-transition.is-lit .spark {
@@ -226,7 +228,7 @@ const sparks = Array.from({ length: 28 }, (_, i) => {
     15% { opacity: 1; }
     100% {
       transform: translate(var(--dx), var(--dy)) scale(1);
-      opacity: 0.55;
+      opacity: 0.95;
     }
   }
 
