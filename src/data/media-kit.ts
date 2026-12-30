@@ -33,7 +33,7 @@ export const mediaKit = {
       ],
       trackedViews: 21723,
       blurb:
-        "Consistent Bible-teaching reach — reels averaging ~1.2K views, close to the follower count.",
+        "Consistent Bible-teaching reach, with reels averaging ~1.2K views, close to the follower count.",
     },
     {
       name: "TikTok",
@@ -48,7 +48,7 @@ export const mediaKit = {
       ],
       trackedViews: 19642,
       blurb:
-        "Breakout campus-ministry reach — top videos travel far beyond the follower count.",
+        "Breakout campus-ministry reach, with top videos travel far beyond the follower count.",
     },
   ],
   topContent: [
@@ -62,7 +62,7 @@ export const mediaKit = {
     },
     {
       views: "5,911",
-      title: "ROAR Next Tuesday 6PM — Pastor Frankie bringing a powerful message 🦁",
+      title: "ROAR Next Tuesday 6PM: Pastor Frankie bringing a powerful message 🦁",
       platform: "TikTok",
       engagement: "348 likes · 22 saves",
       tag: "Campus ministry",
@@ -104,7 +104,7 @@ export const mediaKit = {
   pillars: [
     {
       title: "Campus ministry",
-      body: "ROAR at KSU — home of the two breakout videos and a growing campus audience.",
+      body: "ROAR at KSU, home of the two breakout videos and a growing campus audience.",
     },
     {
       title: "Bible teaching",
@@ -112,7 +112,7 @@ export const mediaKit = {
     },
     {
       title: "Encouragement for strugglers",
-      body: "Doubt, fear, and patience — his most-saved and most-discussed posts.",
+      body: "Doubt, fear, and patience. These are his most-saved and most-discussed posts.",
     },
   ],
 } as const;

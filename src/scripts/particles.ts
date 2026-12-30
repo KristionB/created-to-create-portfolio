@@ -130,30 +130,39 @@ const crossGen = (emberShare: number): Gen =>
 
 const bustGen: Gen = makeGen((_i, rand, set) => {
   const r = rand();
-  if (r < 0.34) {
-    // head: ellipsoid, front-biased
+  if (r < 0.38) {
+    // Sculpted head: radius modulated for brow, cheeks, and a tapered jaw.
     const theta = rand() * Math.PI * 2;
     const phi = Math.acos(2 * rand() - 1);
     const sx = Math.sin(phi) * Math.cos(theta);
     const sy = Math.cos(phi);
     const sz = Math.sin(phi) * Math.sin(theta);
-    const x = sx * 0.3;
-    const y = 0.52 + sy * 0.38;
-    const rim = Math.abs(sx) > 0.78;
-    const c = rim ? GOLD : dim(WARM_WHITE, 0.4 + 0.55 * Math.max(0, sz));
-    set(x, y, dim(c, 0.75 + rand() * 0.45), 1);
-  } else if (r < 0.42) {
-    // neck
-    set(gauss(rand, 0.1), 0.02 + rand() * 0.2, dim(WARM_WHITE, 0.45 + rand() * 0.3), 0.4);
+    const jaw = sy < -0.15 ? 1 - 0.34 * Math.min(1, (-sy - 0.15) / 0.85) : 1;
+    const cheek = 1 + 0.07 * Math.exp(-((sy + 0.05) ** 2) / 0.02);
+    const brow = 1 - 0.05 * Math.exp(-((sy - 0.32) ** 2) / 0.01);
+    const x = sx * 0.27 * jaw * cheek * brow;
+    const y = 0.5 + sy * 0.34;
+    const rim = Math.abs(sx) > 0.94;
+    const face = dim(WARM_WHITE, 0.22 + 0.34 * Math.max(0, sz));
+    const c = rim ? dim(GOLD, 0.85) : face;
+    set(x, y, dim(c, 0.55 + rand() * 0.3), 1);
+  } else if (r < 0.48) {
+    // Connected neck, overlapping head and shoulders so there is no gap.
+    const y = -0.16 + rand() * 0.42;
+    const halfW = 0.105 + 0.035 * Math.max(0, -y);
+    const x = clamp(gauss(rand, 0.07), -halfW, halfW);
+    const rim = Math.abs(x) > halfW - 0.018;
+    set(x, y, dim(rim ? GOLD : WARM_WHITE, rim ? 0.7 : 0.28 + rand() * 0.22), 0.4);
   } else {
-    // shoulders / torso
-    const y = -1 + rand() * 1.05;
-    const t = (y + 1) / 1.05; // 0 bottom → 1 top
-    const halfW = 0.88 - 0.47 * t * t;
+    // Narrower contoured shoulders and torso.
+    const t = Math.pow(rand(), 0.85); // 0 bottom, 1 shoulder line
+    const halfW = 0.6 - 0.3 * t * t;
     const x = (rand() * 2 - 1) * halfW;
-    const rim = Math.abs(x) > halfW - 0.07;
-    const c = rim ? GOLD : dim(WARM_WHITE, 0.3 + rand() * 0.4);
-    set(x, y, dim(c, 0.7 + rand() * 0.4));
+    const edge = Math.abs(x) / halfW;
+    const y = -1 + t * (1.02 - 0.16 * edge * edge);
+    const rim = edge > 0.94;
+    const c = rim ? dim(GOLD, 0.8) : dim(WARM_WHITE, 0.18 + rand() * 0.28);
+    set(x, y, dim(c, 0.5 + rand() * 0.3), 0.15);
   }
 });
 
@@ -256,15 +265,15 @@ interface ShapeDef {
 
 // Journey order — index matters; sections carry matching data-j values.
 const SHAPE_DEFS: ShapeDef[] = [
-  { gen: dustGen(0.8), placeDesktop: [0.35, 0, 1, 0.8], placeMobile: [0, 0.25, 0.8, 0.55] }, // 0 dust
-  { gen: crossGen(0), placeDesktop: [0.55, 0.02, 0.82, 1], placeMobile: [0, 0.38, 0.52, 0.8] }, // 1 cross
-  { gen: bustGen, placeDesktop: [0.58, -0.04, 0.88, 1], placeMobile: [0, 0.34, 0.56, 0.85] }, // 2 bust
-  { gen: dustGen(0.42), placeDesktop: [-0.55, 0, 1, 0.55], placeMobile: [0, 0.3, 0.8, 0.4] }, // 3 quiet dust
-  { gen: apertureGen, placeDesktop: [0.62, 0.05, 0.78, 0.95], placeMobile: [0, 0.42, 0.5, 0.7] }, // 4 aperture
-  { gen: handshakeGen, placeDesktop: [0.62, 0.02, 0.72, 1], placeMobile: [0, 0.42, 0.48, 0.85] }, // 5 Handshake H
-  { gen: constellationGen, placeDesktop: [0.55, 0, 0.9, 0.9], placeMobile: [0, 0.35, 0.65, 0.65] }, // 6 constellation
-  { gen: crossGen(0.22), placeDesktop: [0.6, 0.02, 0.95, 1], placeMobile: [0, 0.4, 0.58, 0.85] }, // 7 faith cross
-  { gen: settlingGen, placeDesktop: [0, -0.1, 1, 0.7], placeMobile: [0, 0.1, 0.85, 0.55] }, // 8 settling
+  { gen: dustGen(0.65), placeDesktop: [0.55, 0, 0.85, 0.55], placeMobile: [0, 0.35, 0.65, 0.4] }, // 0 dust
+  { gen: crossGen(0), placeDesktop: [0.92, 0.02, 0.58, 0.8], placeMobile: [0, 0.52, 0.36, 0.65] }, // 1 cross
+  { gen: bustGen, placeDesktop: [0.94, -0.06, 0.62, 0.9], placeMobile: [0, 0.5, 0.36, 0.75] }, // 2 bust
+  { gen: dustGen(0.35), placeDesktop: [-0.8, 0.1, 0.8, 0.35], placeMobile: [0, 0.35, 0.65, 0.3] }, // 3 quiet dust
+  { gen: apertureGen, placeDesktop: [0.98, 0.22, 0.5, 0.5], placeMobile: [0, 0.55, 0.34, 0.45] }, // 4 aperture
+  { gen: handshakeGen, placeDesktop: [1.0, 0.18, 0.48, 0.65], placeMobile: [0, 0.55, 0.32, 0.6] }, // 5 Handshake H
+  { gen: constellationGen, placeDesktop: [0.92, 0.18, 0.58, 0.45], placeMobile: [0, 0.5, 0.45, 0.4] }, // 6 constellation
+  { gen: crossGen(0.22), placeDesktop: [1.02, 0.12, 0.6, 0.6], placeMobile: [0, 0.52, 0.38, 0.55] }, // 7 faith cross
+  { gen: settlingGen, placeDesktop: [0, -0.25, 0.8, 0.45], placeMobile: [0, 0.05, 0.7, 0.4] }, // 8 settling
 ];
 
 // ------------------------------------------------------------------ shaders
@@ -326,7 +335,7 @@ void main() {
   vAlpha = mix(uPlaceFrom.w * fadeFrom, uPlaceTo.w * fadeTo, t);
 
   gl_Position = vec4(world.x / uAspect, world.y, 0.0, 1.0);
-  gl_PointSize = (1.1 + aSeed * 2.0) * uPixelRatio * (1.0 + ring * 0.8);
+  gl_PointSize = (0.8 + aSeed * 1.35) * uPixelRatio * (1.0 + ring * 0.8);
 }
 `;
 
@@ -544,7 +553,7 @@ export function initParticles(): void {
     pointer.strength += (pointer.targetStrength - pointer.strength) * 0.06;
     headLeanTarget = reducedMotion || !pointer.active
       ? 0
-      : clamp((pointer.x - pFrom[0]) * 0.16, -0.22, 0.22) *
+      : clamp((pointer.x - pFrom[0]) * 0.07, -0.09, 0.09) *
         clamp(1 - Math.abs(journey - 2), 0, 1);
     headLean += (headLeanTarget - headLean) * 0.05;
 

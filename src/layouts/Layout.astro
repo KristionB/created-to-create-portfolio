@@ -8,9 +8,9 @@ import "@fontsource/inter/latin-600.css";
 import "../styles/global.css";
 import { site } from "../data/site";
 
-const title = `${site.name} — ${site.headline}`;
+const title = `${site.name}: ${site.headline}`;
 const description =
-  "Kristion Bivens is an Information Systems student at Kennesaw State University building with AI and business technology. Created to create — faith, technology, purpose.";
+  "Kristion Bivens is an Information Systems student at Kennesaw State University building with AI and business technology. Created to create. Faith, technology, purpose.";
 // TODO(domain): placeholder until kristionbivens.dev is claimed; keep in sync
 // with `site` in astro.config.mjs.
 const canonical = "https://kristionbivens.dev/";
@@ -51,7 +51,7 @@ const personSchema = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kristion Bivens — Created to create. Gold particle cross on black." />
+    <meta property="og:image:alt" content="Kristion Bivens: Created to create. Gold particle cross on black." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
