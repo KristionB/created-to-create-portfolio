@@ -130,7 +130,7 @@ const crossGen = (emberShare: number): Gen =>
 
 const bustGen: Gen = makeGen((_i, rand, set) => {
   const r = rand();
-  if (r < 0.38) {
+  if (r < 0.45) {
     // Sculpted head: radius modulated for brow, cheeks, and a tapered jaw.
     const theta = rand() * Math.PI * 2;
     const phi = Math.acos(2 * rand() - 1);
@@ -143,10 +143,10 @@ const bustGen: Gen = makeGen((_i, rand, set) => {
     const x = sx * 0.24 * jaw * cheek * brow;
     const y = 0.52 + sy * 0.36;
     const rim = Math.abs(sx) > 0.94;
-    const face = dim(WARM_WHITE, 0.5 + 0.42 * Math.max(0, sz));
+    const face = dim(WARM_WHITE, 0.68 + 0.32 * Math.max(0, sz));
     const c = rim ? dim(GOLD, 0.95) : face;
     set(x, y, dim(c, 0.82 + rand() * 0.18), 1);
-  } else if (r < 0.48) {
+  } else if (r < 0.53) {
     // Short, sturdy neck overlapping head and shoulders so there is no gap.
     const y = -0.04 + rand() * 0.28;
     const halfW = 0.095 + 0.03 * Math.max(0, -y);
@@ -161,7 +161,7 @@ const bustGen: Gen = makeGen((_i, rand, set) => {
     const edge = Math.abs(x) / halfW;
     const y = -0.95 + t * (0.98 - 0.2 * edge * edge);
     const rim = edge > 0.94;
-    const c = rim ? dim(GOLD, 0.85) : dim(WARM_WHITE, 0.34 + rand() * 0.3);
+    const c = rim ? dim(GOLD, 0.85) : dim(WARM_WHITE, 0.46 + rand() * 0.3);
     set(x, y, dim(c, 0.8 + rand() * 0.2), 0.15);
   }
 });
@@ -335,7 +335,7 @@ void main() {
   vAlpha = mix(uPlaceFrom.w * fadeFrom, uPlaceTo.w * fadeTo, t);
 
   gl_Position = vec4(world.x / uAspect, world.y, 0.0, 1.0);
-  gl_PointSize = (0.8 + aSeed * 1.35) * uPixelRatio * (1.0 + ring * 0.8);
+  gl_PointSize = (1.1 + aSeed * 1.6) * uPixelRatio * (1.0 + ring * 0.8);
 }
 `;
 
