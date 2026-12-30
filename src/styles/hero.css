@@ -56,3 +56,35 @@
 html {
   scroll-padding-top: 24px;
 }
+
+/* Wooden cross in the hero sky, in the direction the character gazes
+   (up and to the right), clear of the nav and headline. */
+.hero-wrap {
+  position: relative;
+}
+.hero-cross {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  right: clamp(4%, 9vw, 13%);
+  top: clamp(110px, 20vh, 210px);
+  width: clamp(110px, 15vw, 215px);
+  height: auto;
+  filter: drop-shadow(0 18px 28px rgba(122, 72, 32, 0.28));
+  animation: cross-float 7s ease-in-out infinite alternate;
+}
+@keyframes cross-float {
+  from { transform: translateY(0) rotate(-1deg); }
+  to { transform: translateY(-14px) rotate(1deg); }
+}
+@media (max-width: 640px) {
+  .hero-cross {
+    right: 5%;
+    top: 150px;
+    width: 92px;
+    opacity: 0.96;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cross { animation: none; }
+}
