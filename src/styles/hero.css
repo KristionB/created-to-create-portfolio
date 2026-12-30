@@ -53,18 +53,6 @@
   }
 }
 
-/* Meadow-to-midnight transition so the light hero flows into the dark page:
-   cream sky, meadow green, then the site's near-black with a gold glow. */
-.hero-transition {
-  position: relative;
-  z-index: 2;
-  pointer-events: none;
-  height: clamp(160px, 26vh, 260px);
-  margin-top: clamp(-140px, -16vh, -90px);
-  background:
-    radial-gradient(ellipse 55% 90% at 72% 110%, rgba(212, 181, 116, 0.22), transparent 65%),
-    linear-gradient(to bottom, transparent 0%, rgba(47, 107, 68, 0.55) 34%, #1d3a28 58%, #0d1a12 78%, #08090b 100%);
-}
 html {
   scroll-padding-top: 24px;
 }

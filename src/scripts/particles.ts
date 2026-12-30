@@ -39,14 +39,25 @@ const mix = (a: RGB, b: RGB, t: number): RGB => [
   a[1] + (b[1] - a[1]) * t,
   a[2] + (b[2] - a[2]) * t,
 ];
-const dim = (c: RGB, f: number): RGB => [c[0] * f, c[1] * f, c[2] * f];
+// On the cream ground, "dim" tints toward the background instead of black:
+// low brightness = pale tint, full brightness = saturated color.
+const CREAM: RGB = [0.973, 0.965, 0.945];
+const dim = (c: RGB, f: number): RGB => {
+  const t = Math.min(1, Math.max(0, f));
+  return [
+    c[0] * t + CREAM[0] * (1 - t),
+    c[1] * t + CREAM[1] * (1 - t),
+    c[2] * t + CREAM[2] * (1 - t),
+  ];
+};
 
-const GOLD = hex("#d4b574");
-const GOLD_BRIGHT = hex("#e8cf9a");
-const WARM_WHITE = hex("#f5f3ee");
-const CYAN = hex("#37e0c8");
-const LIME = hex("#b8e62e");
-const EMBER = hex("#e8975a");
+// Light-theme palette: deep gold, meadow green, terracotta on cream.
+const GOLD = hex("#a67c2e");
+const GOLD_BRIGHT = hex("#c08a2d");
+const WARM_WHITE = hex("#5f7a52"); // meadow sage (was warm white on black)
+const CYAN = hex("#0e8f7d"); // Handshake brand teal, deepened for cream
+const LIME = hex("#6da544"); // Handshake brand lime, deepened for cream
+const EMBER = hex("#c95f33");
 
 const clamp = (v: number, lo: number, hi: number) =>
   Math.min(hi, Math.max(lo, v));
@@ -192,7 +203,7 @@ const handshakeGen: Gen = makeGen((_i, rand, set) => {
     // faint gold halo
     const a = rand() * Math.PI * 2;
     const rad = 0.98 + gauss(rand, 0.07);
-    set(Math.cos(a) * rad * 0.92, Math.sin(a) * rad, dim(GOLD, 0.16 + rand() * 0.2));
+    set(Math.cos(a) * rad * 0.92, Math.sin(a) * rad, dim(GOLD, 0.35 + rand() * 0.3));
     return;
   }
   let x: number, y: number;
@@ -331,7 +342,7 @@ void main() {
   world += normalize(d + vec2(0.0001)) * repel * 0.17;
   float ring = exp(-abs(dist - 0.34) * 16.0) * uPointerStrength;
 
-  vColor = mix(aColFrom, aColTo, t) + vec3(0.85, 0.71, 0.46) * ring * 0.6;
+  vColor = mix(mix(aColFrom, aColTo, t), vec3(0.65, 0.49, 0.18), ring * 0.7);
   vAlpha = mix(uPlaceFrom.w * fadeFrom, uPlaceTo.w * fadeTo, t);
 
   gl_Position = vec4(world.x / uAspect, world.y, 0.0, 1.0);
@@ -346,7 +357,7 @@ varying float vAlpha;
 void main() {
   vec2 uv = gl_PointCoord - 0.5;
   float falloff = smoothstep(0.5, 0.05, length(uv));
-  gl_FragColor = vec4(vColor * vAlpha * falloff, 1.0);
+  gl_FragColor = vec4(vColor, vAlpha * falloff);
 }
 `;
 
@@ -446,7 +457,7 @@ export function initParticles(): void {
     }
 
     gl!.enable(gl!.BLEND);
-    gl!.blendFunc(gl!.ONE, gl!.ONE); // additive glow
+    gl!.blendFunc(gl!.SRC_ALPHA, gl!.ONE_MINUS_SRC_ALPHA); // normal alpha on cream
     gl!.disable(gl!.DEPTH_TEST);
     gl!.clearColor(0, 0, 0, 0);
     segment = -1; // force buffer upload
