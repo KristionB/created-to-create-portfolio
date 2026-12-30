@@ -2015,7 +2015,7 @@ const HeroNavbar = () => {
 
       {/* Links sit on the right, just before the Get in touch button */}
       <div className='flex items-center gap-2.5 md:gap-[max(24px,calc(2.9*var(--u)))]'>
-        <nav aria-label='Primary' className='hidden md:block'>
+        <nav aria-label='Primary' className='hidden min-[560px]:block'>
           <ul className='lm-nav-list flex items-center gap-[max(24px,calc(2.9*var(--u)))] text-[max(14px,calc(0.97*var(--u)))] font-medium'>
             {NAV_LINKS.map((link, i) => (
               <li
@@ -2050,7 +2050,7 @@ const HeroNavbar = () => {
           aria-controls='lm-mobile-menu'
           onClick={handleToggle}
           style={revealStyle({ delay: NAV_INTRO.cta, y: 5, duration: 0.45 })}
-          className='lm-enter border-lm-ink/15 text-lm-ink flex size-10 shrink-0 items-center justify-center rounded-full border md:hidden'
+          className='lm-enter border-lm-ink/15 text-lm-ink flex size-10 shrink-0 items-center justify-center rounded-full border min-[560px]:hidden'
         >
           {open ? <X aria-hidden className='size-[18px]' /> : <Menu aria-hidden className='size-[18px]' />}
         </button>

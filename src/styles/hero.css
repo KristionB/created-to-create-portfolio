@@ -29,3 +29,7 @@
 [data-slot="brusha"] {
   color: #121212;
 }
+
+[data-slot="brusha"] .lm-nav-link {
+  color: #121212;
+}
