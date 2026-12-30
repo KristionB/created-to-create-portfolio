@@ -1,0 +1,26 @@
+---
+import { project } from "../data/work";
+import { site } from "../data/site";
+---
+
+<section class="section" id="work" data-j="4" aria-labelledby="work-heading">
+  <p class="kicker">02 · Selected Work</p>
+  <h2 id="work-heading">{project.title}</h2>
+  <p class="meta-line">{project.category} · {project.tool}</p>
+  <p class="lede">{project.summary}</p>
+  <div class="grid case-grid">
+    {
+      project.caseStudy.map((step) => (
+        <article class="panel case-card">
+          <h3>{step.heading}</h3>
+          <p>{step.body}</p>
+        </article>
+      ))
+    }
+  </div>
+  <div class="cta-row">
+    <a class="btn" href={site.links.github} target="_blank" rel="noopener">
+      More on GitHub
+    </a>
+  </div>
+</section>

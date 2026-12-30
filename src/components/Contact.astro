@@ -1,0 +1,43 @@
+---
+import { site } from "../data/site";
+---
+
+<section class="section" id="contact" data-j="8" aria-labelledby="contact-heading">
+  <p class="kicker">06 · Contact</p>
+  <h2 id="contact-heading">Let's build something meaningful.</h2>
+  <p class="lede">
+    Internships, co-ops, ministry partnerships, or just a conversation about
+    faith and technology — my inbox is open.
+  </p>
+  <div class="contact-links">
+    <a class="btn btn-primary" href={`mailto:${site.email}`}>{site.email}</a>
+    <button class="btn copy-email" type="button" data-copy-email={site.email}>
+      Copy email
+    </button>
+    <a class="btn" href={site.resumePath} target="_blank" rel="noopener">Résumé</a>
+    <a class="btn" href={site.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href={site.links.github} target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href={site.links.instagram} target="_blank" rel="noopener">Instagram</a>
+    <a class="btn" href={site.links.tiktok} target="_blank" rel="noopener">TikTok</a>
+  </div>
+  <p class="copy-status" role="status" aria-live="polite"></p>
+</section>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  const status = document.querySelector<HTMLElement>(".copy-status");
+  button?.addEventListener("click", async () => {
+    const email = button.dataset.copyEmail ?? "";
+    try {
+      await navigator.clipboard.writeText(email);
+      button.textContent = "Copied ✓";
+      if (status) status.textContent = "Email address copied to clipboard.";
+    } catch {
+      // Clipboard unavailable (permissions/insecure context): select-free fallback.
+      if (status) status.textContent = `Email: ${email}`;
+    }
+    window.setTimeout(() => {
+      button.textContent = "Copy email";
+    }, 2400);
+  });
+</script>

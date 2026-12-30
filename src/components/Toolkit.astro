@@ -1,0 +1,19 @@
+---
+import { toolkit } from "../data/work";
+---
+
+<section class="section" id="toolkit" data-j="6" aria-labelledby="toolkit-heading">
+  <p class="kicker">04 · Technical Toolkit</p>
+  <h2 id="toolkit-heading">Tools I build with</h2>
+  <p class="lede">Every skill below is tied to where I've actually used it.</p>
+  <div class="grid toolkit-grid">
+    {
+      toolkit.map((item) => (
+        <article class="panel tool-card">
+          <p class="skill">{item.skill}</p>
+          <p class="evidence">{item.evidence}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>

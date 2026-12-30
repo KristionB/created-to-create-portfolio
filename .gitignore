@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment / secrets — never commit these
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+
+# IMPORTANT (privacy): the ORIGINAL résumé (with phone/GPA) and the
+# unprocessed portrait must never be committed. Only the sanitized
+# public/kristion-bivens-resume.pdf and public/portrait.webp ship.
+*Resume*.pdf
+!public/kristion-bivens-resume.pdf

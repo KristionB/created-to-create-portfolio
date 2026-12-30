@@ -1,0 +1,41 @@
+---
+import { site } from "../data/site";
+---
+
+<section class="section" id="about" data-j="3" aria-labelledby="about-heading">
+  <p class="kicker">01 · About</p>
+  <h2 id="about-heading">The person behind the technology</h2>
+  <div class="about-grid">
+    <figure class="portrait-card">
+      <img
+        src={site.portraitPath}
+        alt="Kristion Bivens"
+        width="900"
+        height="900"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>
+        <strong>{site.name}</strong> · Kennesaw State University
+      </figcaption>
+    </figure>
+    <div class="about-copy panel">
+      <p>
+        I'm <strong>Kristion Bivens</strong>, an Information Systems student at
+        <strong>Kennesaw State University</strong> working at the intersection of
+        technology, artificial intelligence, and business.
+      </p>
+      <p>
+        My faith in Christ is the foundation of everything I build. I believe I was
+        <strong>created to create</strong> — to use technology as a tool to build
+        things that help people and point back to God.
+      </p>
+      <p>
+        So far that has meant evaluating AI systems at Handshake AI, training
+        machine-learning models, and sharing the gospel with a growing audience
+        online. I'm looking for Spring/Summer 2027 internships and co-ops where I
+        can keep building with purpose.
+      </p>
+    </div>
+  </div>
+</section>

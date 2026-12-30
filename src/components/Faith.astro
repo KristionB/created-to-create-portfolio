@@ -1,0 +1,110 @@
+---
+import { mediaKit } from "../data/media-kit";
+import { site } from "../data/site";
+
+const maxViews = Math.max(...mediaKit.platforms.map((p) => p.trackedViews));
+---
+
+<section class="section" id="faith" aria-labelledby="faith-heading">
+  <p class="kicker">05 · Faith &amp; Content</p>
+  <h2 id="faith-heading">Created to create, for His glory</h2>
+  <blockquote class="verse panel" data-j="7">
+    “{site.verse.text}”
+    <cite>{site.verse.reference}</cite>
+  </blockquote>
+  <p class="lede">
+    I share Bible teaching, campus-ministry moments, and encouragement online so
+    people can see my love for Christ. Here's the reach so far — real numbers,
+    honestly labeled.
+  </p>
+
+  <div class="grid snapshot" aria-label="Audience snapshot">
+    {
+      mediaKit.snapshot.map((stat) => (
+        <article class="panel stat">
+          <p class="value">{stat.value}</p>
+          <p class="label">{stat.label}</p>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="grid platforms">
+    {
+      mediaKit.platforms.map((platform) => (
+        <article class="panel platform">
+          <h3>
+            {platform.name} <span class="handle">{platform.handle}</span>
+          </h3>
+          <p class="bio">
+            {platform.displayName} — {platform.bio}
+          </p>
+          <div class="platform-stats">
+            {platform.stats.map((stat) => (
+              <div>
+                <p class="value">{stat.value}</p>
+                <p class="label">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+          <div class="bar" aria-hidden="true">
+            <span style={`width: ${Math.round((platform.trackedViews / maxViews) * 100)}%`} />
+          </div>
+          <p class="bar-label">
+            Tracked views: {platform.trackedViews.toLocaleString("en-US")}
+          </p>
+          <p class="blurb">{platform.blurb}</p>
+          <a class="visit" href={platform.url} target="_blank" rel="noopener">
+            Visit {platform.name} →
+          </a>
+        </article>
+      ))
+    }
+  </div>
+
+  <h3 style="font-size: 1.6rem; margin-top: 2.6rem;">Top content</h3>
+  <p class="lede" style="margin-top: 0.4rem;">
+    The posts that travelled — and what they signal about fit.
+  </p>
+  <div class="top-content" aria-label="Top performing posts">
+    {
+      mediaKit.topContent.map((post) => (
+        <a class="panel content-card" href={post.url} target="_blank" rel="noopener">
+          <span class="tag">{post.tag}</span>
+          <p class="views">
+            {post.views} <small>views · {post.platform}</small>
+          </p>
+          <p class="title">{post.title}</p>
+          <p class="engagement">{post.engagement}</p>
+        </a>
+      ))
+    }
+  </div>
+  <p class="metrics-note">{mediaKit.note}</p>
+
+  <div class="grid pillars">
+    {
+      mediaKit.pillars.map((pillar) => (
+        <article class="panel pillar">
+          <h3>{pillar.title}</h3>
+          <p>{pillar.body}</p>
+        </article>
+      ))
+    }
+  </div>
+
+  <article class="panel work-with-me" data-j="7">
+    <h3>Work with me</h3>
+    <p>
+      Open to ministry partnerships, campus events, and faith-based brand
+      collaborations. If you're building something that points people to Christ,
+      let's talk.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href={`mailto:${site.email}`}>Email me</a>
+      <a class="btn" href={site.links.linkedin} target="_blank" rel="noopener">
+        LinkedIn
+      </a>
+    </div>
+  </article>
+</section>

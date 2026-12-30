@@ -1,0 +1,19 @@
+---
+import { experience } from "../data/work";
+---
+
+<section class="section" id="experience" data-j="5" aria-labelledby="experience-heading">
+  <p class="kicker">03 · Experience</p>
+  <h2 id="experience-heading">Experience</h2>
+  <article class="panel" style="margin-top: 1.8rem; max-width: 720px;">
+    <div class="exp-head">
+      <h3 style="font-size: 1.45rem;">
+        {experience.role} · {experience.company}
+      </h3>
+      <p class="exp-period">{experience.period}</p>
+    </div>
+    <ul class="bullets">
+      {experience.bullets.map((bullet) => <li>{bullet}</li>)}
+    </ul>
+  </article>
+</section>
