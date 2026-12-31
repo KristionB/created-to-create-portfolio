@@ -1,6 +1,5 @@
 ---
 import { mediaKit } from "../data/media-kit";
-import { site } from "../data/site";
 
 const topThree = mediaKit.topContent.slice(0, 3);
 const snapshot = mediaKit.snapshot.slice(0, 3);
@@ -9,10 +8,55 @@ const snapshot = mediaKit.snapshot.slice(0, 3);
 <section class="section" id="faith" aria-labelledby="faith-heading">
   <p class="kicker">05 · Faith &amp; Content</p>
   <h2 id="faith-heading">Created to create, for His glory</h2>
-  <blockquote class="verse panel">
-    “{site.verse.text}”
-    <cite>{site.verse.reference}</cite>
-  </blockquote>
+  <article class="panel testimony" aria-labelledby="testimony-heading">
+    <div class="testimony-copy">
+      <p class="testimony-label">My testimony</p>
+      <h3 id="testimony-heading">Jesus ran to me</h3>
+      <p>
+        I grew up in the church, but had no real relation with Christ Jesus. I
+        wasn't agnostic or atheist at any point in my life; I just became so
+        blinded by the devices of this world that I didn't see no importance
+        for me to follow Christ. I believed I didn't need Him.
+      </p>
+      <p>
+        With my Mom still praying for me, and my Dad doing his best for me
+        naturally, but not raising me up in the way I should go spiritually,
+        this created holes and droughts in my character. This led to me being
+        very effeminate, struggling with homosexuality, depression, and
+        immorality, all while hiding it with a smile.
+      </p>
+      <p>
+        Eventually later in October 2025, I was ready to take my life, being
+        done with life and thinking that there was no meaning. I got more
+        anticipated to do it; however, I had a supernatural encounter with the
+        living God Jesus Christ, and my heart that became so hardened by sin
+        felt more alive ever than the past 18 years of my life.
+      </p>
+      <p>
+        Since that moment, there have been ups and downs in my walk, but if it
+        wasn't for Jesus coming to save me in that moment and make me a new
+        creation through faith in His work on the cross, I would be on the
+        wrong side of eternity. I thank my Lord Jesus Christ for running to
+        me.
+      </p>
+    </div>
+
+    <figure class="testimony-photo">
+      <img
+        src="/testimony-baptism.webp"
+        alt="Kristion standing in a baptismal pool outdoors, surrounded by a celebrating community"
+        loading="lazy"
+        decoding="async"
+        width="1000"
+        height="1333"
+      />
+    </figure>
+
+    <blockquote class="testimony-verse">
+      <p>“Come unto me, all ye that labour and are heavy laden, and I will give you rest.”</p>
+      <cite>Matthew 11:28 (KJV)</cite>
+    </blockquote>
+  </article>
 
   <a
     class="panel creator-summary"
@@ -58,6 +102,78 @@ const snapshot = mediaKit.snapshot.slice(0, 3);
 </section>
 
 <style>
+  .testimony {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+    gap: clamp(1.6rem, 4vw, 3rem);
+    align-items: start;
+    margin-top: 1.6rem;
+  }
+  .testimony-label {
+    font-family: var(--font-head);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .testimony-copy h3 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin: 0.55rem 0 1.2rem;
+  }
+  .testimony-copy p:not(.testimony-label) {
+    color: var(--muted);
+    line-height: 1.75;
+  }
+  .testimony-copy p + p { margin-top: 1rem; }
+  .testimony-photo {
+    position: sticky;
+    top: 1.5rem;
+    margin: 0;
+  }
+  .testimony-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 30%;
+    border: 1px solid var(--gold-deco);
+    border-radius: 16px;
+    box-shadow: 0 24px 54px rgba(84, 64, 28, 0.2), 0 0 0 6px rgba(201, 162, 79, 0.12);
+  }
+  .testimony-verse {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+    text-align: center;
+    font-style: italic;
+  }
+  .testimony-verse p {
+    font-family: var(--font-head);
+    font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+    line-height: 1.5;
+    max-width: 34ch;
+    margin: 0 auto;
+  }
+  .testimony-verse cite {
+    display: block;
+    margin-top: 0.65rem;
+    color: var(--gold);
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+  }
+  @media (max-width: 820px) {
+    .testimony { grid-template-columns: 1fr; }
+    .testimony-photo {
+      position: static;
+      order: -1;
+    }
+    .testimony-photo img {
+      aspect-ratio: 4 / 5;
+      max-height: 640px;
+    }
+    .testimony-verse { order: 2; }
+  }
+
   .creator-summary {
     display: block;
     margin-top: 2.2rem;
