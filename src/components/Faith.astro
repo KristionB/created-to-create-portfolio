@@ -127,13 +127,13 @@ const snapshot = mediaKit.snapshot.slice(0, 3);
   }
   .testimony-copy p + p { margin-top: 1rem; }
   .testimony-photo {
-    position: sticky;
-    top: 1.5rem;
+    align-self: start;
     margin: 0;
   }
   .testimony-photo img {
     width: 100%;
     aspect-ratio: 4 / 5;
+    max-height: 640px;
     object-fit: cover;
     object-position: center 30%;
     border: 1px solid var(--gold-deco);
