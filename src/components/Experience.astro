@@ -438,23 +438,54 @@ const focusAreas = [
   .story-focus {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+    align-items: stretch;
+    gap: 0;
     margin-top: auto;
     padding-top: 2rem;
   }
 
+  .story-focus > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    padding-inline: 0.65rem;
+    text-align: center;
+  }
+
+  .story-focus > div + div {
+    border-left: 1px solid var(--line);
+  }
+
   .focus-value {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    min-height: 2.3em;
+    margin: 0;
     font-family: var(--font-head);
-    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    font-size: clamp(1rem, 1.7vw, 1.28rem);
     font-weight: 800;
     line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
     color: var(--meadow);
   }
 
   .focus-label {
-    margin-top: 0.35rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    min-height: 2.5em;
+    margin: 0.4rem 0 0;
     color: var(--muted);
     font-size: 0.86rem;
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
   }
 
   .hedgehog-card {
@@ -670,8 +701,29 @@ const focusAreas = [
     }
 
     .story-focus {
-      grid-template-columns: 1fr;
-      gap: 0.8rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      padding-top: 1.5rem;
+    }
+
+    .story-focus > div {
+      padding-inline: 0.2rem;
+    }
+
+    .focus-value {
+      min-height: 2.6em;
+      font-size: clamp(0.78rem, 3.45vw, 0.92rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .story-focus > div:nth-child(2) .focus-value {
+      white-space: nowrap;
+    }
+
+    .focus-label {
+      min-height: 3.1em;
+      font-size: 0.76rem;
     }
 
     .hedgehog-top {
