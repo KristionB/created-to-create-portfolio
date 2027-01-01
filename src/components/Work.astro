@@ -1,6 +1,5 @@
 ---
 import { project } from "../data/work";
-import { site } from "../data/site";
 ---
 
 <section class="section" id="projects" aria-labelledby="projects-heading">
@@ -20,8 +19,11 @@ import { site } from "../data/site";
     }
   </div>
   <div class="cta-row">
-    <a class="btn" href={site.links.github} target="_blank" rel="noopener">
-      More on GitHub
+    <a class="btn btn-primary" href={project.liveUrl} target="_blank" rel="noopener">
+      Play FaithRace
+    </a>
+    <a class="btn" href={project.repoUrl} target="_blank" rel="noopener">
+      View the code
     </a>
   </div>
 </section>

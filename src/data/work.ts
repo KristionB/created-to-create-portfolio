@@ -4,27 +4,25 @@
  */
 
 export const project = {
-  title: "Image Classification Project",
-  category: "Machine Learning · Computer Vision",
-  tool: "Google Teachable Machine",
+  title: "FaithRace",
+  category: "Bible-Study Game · Product Design",
+  tool: "HTML · CSS · JavaScript · Cloudflare Pages",
   summary:
-    "A trained image classification model that distinguishes between three objects in real time through a webcam.",
+    "A live pixel-art Bible-study game that turns Scripture questions into a guided ascent toward the cross.",
+  liveUrl: "https://faithrace.pages.dev/",
+  repoUrl: "https://github.com/KristionB/faithrace",
   caseStudy: [
     {
       heading: "The problem",
-      body: "Teach a model to recognize three different objects reliably, even as their position and angle change.",
+      body: "People can become bored, confused without direction, or so busy that they struggle to make time to spend in the Word.",
     },
     {
-      heading: "The data",
-      body: "Collected training images of the three objects in a variety of positions so the model would not memorize a single pose.",
+      heading: "The design",
+      body: "A pixel shepherd ascends through layered sky and golden hills as players answer rare-answer Bible questions. Correct answers clear the clouds and reveal the next step, while wrong or empty answers leave him in place. The climb leads into guided study, a Scripture quiz, and reflection, keeping the focus on the Lord.",
     },
     {
-      heading: "The method",
-      body: "Trained the image classification model using Google Teachable Machine, with guidance on class setup and training.",
-    },
-    {
-      heading: "The test",
-      body: "Tested the trained model live using a webcam, confirming it could distinguish between the three objects.",
+      heading: "The solution",
+      body: "FaithRace challenges and engages players in a way that makes them want to search the Scriptures for themselves, turning curiosity into time in the Word.",
     },
   ],
 } as const;
@@ -44,9 +42,9 @@ export const experience = {
 export const toolkit = [
   { skill: "Python", evidence: "Programming coursework & projects" },
   { skill: "SQL", evidence: "Information Systems coursework" },
-  { skill: "JavaScript", evidence: "Web & programming coursework" },
+  { skill: "JavaScript", evidence: "FaithRace" },
   { skill: "AI Response Evaluation", evidence: "Handshake AI" },
   { skill: "Audio Transcription", evidence: "Handshake AI" },
-  { skill: "Google Teachable Machine", evidence: "Image Classification Project" },
-  { skill: "Image Classification", evidence: "Image Classification Project" },
+  { skill: "HTML & CSS", evidence: "FaithRace" },
+  { skill: "Product & System Design", evidence: "FaithRace" },
 ] as const;
