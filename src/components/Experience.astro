@@ -1,19 +1,578 @@
 ---
 import { experience } from "../data/work";
+
+const points = [
+  {
+    heading: "Evaluate the output",
+    body: "Compared AI-generated responses side by side for accuracy, relevance, and overall quality.",
+  },
+  {
+    heading: "Apply the guidelines",
+    body: "Used project-specific evaluation guidelines to make consistent, defensible judgments.",
+  },
+  {
+    heading: "Support the training",
+    body: "Transcribed audio recordings into written text to support AI training.",
+  },
+];
+
+const focusAreas = [
+  { value: "AI evaluation", label: "Core skill" },
+  { value: "Transcription", label: "Training support" },
+  { value: "Guidelines", label: "Review approach" },
+];
 ---
 
-<section class="section" id="experience" aria-labelledby="experience-heading">
-  <p class="kicker">03 · Experience</p>
-  <h2 id="experience-heading">Experience</h2>
-  <article class="panel" style="margin-top: 1.8rem; max-width: 720px;">
-    <div class="exp-head">
-      <h3 style="font-size: 1.45rem;">
-        {experience.role} · {experience.company}
-      </h3>
-      <p class="exp-period">{experience.period}</p>
+<section class="section experience-section" id="experience" aria-labelledby="experience-heading">
+  <div class="experience-header">
+    <div>
+      <p class="kicker">03 · Experience</p>
+      <h2 id="experience-heading">Experience</h2>
     </div>
-    <ul class="bullets">
-      {experience.bullets.map((bullet) => <li>{bullet}</li>)}
-    </ul>
-  </article>
+    <p class="experience-hint">The story first. Then the work, up close.</p>
+  </div>
+
+  <div class="handshake-stage" aria-hidden="true">
+    <span class="handshake-glow"></span>
+    <span class="handshake-mark">H</span>
+    <span class="handshake-name">Handshake AI</span>
+  </div>
+
+  <div class="experience-cards">
+    <article class="experience-card experience-story">
+      <div class="story-head">
+        <span class="story-logo" aria-hidden="true">H</span>
+        <div>
+          <h3>{experience.role}</h3>
+          <p class="story-meta">{experience.company} · {experience.period}</p>
+          <p class="story-summary">
+            I helped judge whether AI responses were actually good: accurate, relevant,
+            and faithful to the instructions they were given.
+          </p>
+        </div>
+      </div>
+
+      <ol class="story-points">
+        {
+          points.map((point, index) => (
+            <li>
+              <span class="point-number" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h4>{point.heading}</h4>
+                <p>{point.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="story-focus" aria-label="Experience focus areas">
+        {
+          focusAreas.map((item) => (
+            <div>
+              <p class="focus-value">{item.value}</p>
+              <p class="focus-label">{item.label}</p>
+            </div>
+          ))
+        }
+      </div>
+    </article>
+
+    <article class="experience-card hedgehog-card" aria-labelledby="hedgehog-heading">
+      <div class="hedgehog-top">
+        <p class="hedgehog-label"><span aria-hidden="true"></span> Project Hedgehog</p>
+        <p class="hedgehog-badge">Try the judgment</p>
+      </div>
+
+      <h3 id="hedgehog-heading">Which output is better?</h3>
+      <p class="hedgehog-prompt">
+        <span>Prompt</span>
+        Explain photosynthesis in exactly two sentences for a 10-year-old.
+      </p>
+
+      <div class="output-options" role="group" aria-label="Choose the better AI output">
+        <button class="output-option" type="button" data-output="a" aria-pressed="false">
+          <span class="output-tag">Output A</span>
+          <span>
+            Plants use sunlight, water, and air to make their own food. This process
+            also releases oxygen into the air.
+          </span>
+        </button>
+        <button class="output-option" type="button" data-output="b" aria-pressed="false">
+          <span class="output-tag">Output B</span>
+          <span>
+            Photosynthesis is the biochemical conversion of photon energy into chemical
+            energy within chloroplasts. It involves light-dependent reactions and the
+            Calvin cycle. Glucose and oxygen are produced as outputs.
+          </span>
+        </button>
+      </div>
+
+      <div class="hedgehog-verdict" aria-live="polite" hidden>
+        <p class="verdict-title"></p>
+        <p class="verdict-body"></p>
+        <ul class="verdict-criteria">
+          <li><strong>Accuracy</strong><span>Both are broadly correct.</span></li>
+          <li><strong>Relevance</strong><span>A speaks at a 10-year-old's level.</span></li>
+          <li><strong>Instructions</strong><span>A uses exactly two sentences; B uses three.</span></li>
+        </ul>
+        <button class="verdict-reset" type="button">Try again</button>
+      </div>
+
+      <p class="hedgehog-caption">
+        Illustrative example written for this portfolio, not a real Project Hedgehog task.
+      </p>
+    </article>
+  </div>
 </section>
+
+<script>
+  const options = document.querySelectorAll<HTMLButtonElement>(".output-option");
+  const verdict = document.querySelector<HTMLElement>(".hedgehog-verdict");
+  const verdictTitle = document.querySelector<HTMLElement>(".verdict-title");
+  const verdictBody = document.querySelector<HTMLElement>(".verdict-body");
+  const reset = document.querySelector<HTMLButtonElement>(".verdict-reset");
+
+  options.forEach((option) => {
+    option.addEventListener("click", () => {
+      const pickedCorrect = option.dataset.output === "a";
+
+      options.forEach((item) => {
+        const selected = item === option;
+        item.setAttribute("aria-pressed", String(selected));
+        item.classList.toggle("is-selected", selected);
+        item.classList.toggle("is-correct", item.dataset.output === "a");
+        item.classList.toggle("is-missed", selected && !pickedCorrect);
+      });
+
+      if (verdict && verdictTitle && verdictBody) {
+        verdictTitle.textContent = pickedCorrect
+          ? "Output A. You called it."
+          : "Output A was the stronger answer.";
+        verdictBody.textContent =
+          "B is not wrong on the science, but good evaluation is more than correctness. A fits the audience and follows the two-sentence instruction.";
+        verdict.hidden = false;
+      }
+    });
+  });
+
+  reset?.addEventListener("click", () => {
+    options.forEach((item) => {
+      item.setAttribute("aria-pressed", "false");
+      item.classList.remove("is-selected", "is-correct", "is-missed");
+    });
+    if (verdict) verdict.hidden = true;
+    options[0]?.focus();
+  });
+</script>
+
+<style>
+  .experience-section {
+    max-width: 1240px;
+  }
+
+  .experience-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .experience-hint {
+    max-width: 30ch;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  .handshake-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 230px;
+    margin-top: 1rem;
+  }
+
+  .handshake-glow {
+    position: absolute;
+    width: min(520px, 82vw);
+    aspect-ratio: 2.2;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(94, 199, 185, 0.34), rgba(201, 162, 79, 0.18) 48%, transparent 72%);
+    filter: blur(8px);
+  }
+
+  .handshake-mark {
+    position: relative;
+    font-family: var(--font-head);
+    font-size: clamp(7rem, 16vw, 11rem);
+    font-style: italic;
+    font-weight: 800;
+    line-height: 0.85;
+    letter-spacing: -0.12em;
+    color: transparent;
+    background: linear-gradient(120deg, #168f83 8%, #58b7a5 46%, #b7c94e 92%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    filter: drop-shadow(0 18px 24px rgba(62, 107, 68, 0.2));
+  }
+
+  .handshake-name {
+    position: relative;
+    margin-top: 0.8rem;
+    font-family: var(--font-head);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--meadow);
+  }
+
+  .experience-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .experience-card {
+    min-height: 720px;
+    padding: clamp(1.6rem, 3.4vw, 2.6rem);
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(201, 162, 79, 0.18), transparent 46%),
+      rgba(255, 255, 255, 0.82);
+    box-shadow: 0 24px 58px rgba(84, 64, 28, 0.13);
+    backdrop-filter: blur(7px) saturate(1.05);
+    -webkit-backdrop-filter: blur(7px) saturate(1.05);
+  }
+
+  .experience-story {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .story-head {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .story-logo {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    aspect-ratio: 1;
+    border-radius: 20px;
+    font-family: var(--font-head);
+    font-size: 2.7rem;
+    font-style: italic;
+    font-weight: 800;
+    color: #fffdf7;
+    background: linear-gradient(135deg, #168f83, #8fbc4d);
+    box-shadow: 0 14px 28px rgba(62, 107, 68, 0.22);
+  }
+
+  .story-head h3,
+  .hedgehog-card h3 {
+    font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+    letter-spacing: -0.03em;
+  }
+
+  .story-meta {
+    margin-top: 0.45rem;
+    font-family: var(--font-head);
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+  }
+
+  .story-summary {
+    margin-top: 0.9rem;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  .story-points {
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .story-points li {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .point-number {
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .story-points h4 {
+    margin: 0;
+    font-family: var(--font-head);
+    font-size: 1.12rem;
+  }
+
+  .story-points p {
+    margin-top: 0.3rem;
+    color: var(--muted);
+  }
+
+  .story-focus {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 2rem;
+  }
+
+  .focus-value {
+    font-family: var(--font-head);
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--meadow);
+  }
+
+  .focus-label {
+    margin-top: 0.35rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  .hedgehog-card {
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(88, 183, 165, 0.24), transparent 48%),
+      rgba(255, 255, 255, 0.86);
+  }
+
+  .hedgehog-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .hedgehog-label {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-head);
+    font-weight: 800;
+  }
+
+  .hedgehog-label span {
+    width: 0.65rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #2f9e8f;
+    box-shadow: 0 0 0 6px rgba(47, 158, 143, 0.16);
+  }
+
+  .hedgehog-badge {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid rgba(62, 107, 68, 0.35);
+    border-radius: 999px;
+    color: var(--meadow);
+    font-family: var(--font-head);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .hedgehog-prompt {
+    margin-top: 1rem;
+    padding: 1rem 1.1rem;
+    border-left: 4px solid var(--gold-deco);
+    border-radius: 0 16px 16px 0;
+    background: rgba(248, 246, 241, 0.9);
+    color: var(--muted);
+  }
+
+  .hedgehog-prompt span {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: var(--font-head);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .output-options {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1.2rem;
+  }
+
+  .output-option {
+    display: grid;
+    gap: 0.55rem;
+    width: 100%;
+    padding: 1.1rem 1.15rem;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--ink);
+    font: inherit;
+    line-height: 1.55;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .output-option:hover {
+    transform: translateY(-2px);
+    border-color: rgba(62, 107, 68, 0.55);
+    box-shadow: 0 14px 30px rgba(84, 64, 28, 0.12);
+  }
+
+  .output-option.is-correct {
+    border-color: #2f7d4f;
+    background: rgba(220, 240, 224, 0.82);
+  }
+
+  .output-option.is-missed {
+    border-color: var(--accent);
+    background: rgba(250, 226, 220, 0.82);
+  }
+
+  .output-tag {
+    font-family: var(--font-head);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .hedgehog-verdict {
+    margin-top: 1.2rem;
+    padding: 1.15rem;
+    border-radius: 20px;
+    background: #f3ead7;
+  }
+
+  .verdict-title {
+    font-family: var(--font-head);
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  .verdict-body {
+    margin-top: 0.45rem;
+    color: var(--muted);
+  }
+
+  .verdict-criteria {
+    display: grid;
+    gap: 0.55rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .verdict-criteria li {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 0.8rem;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .verdict-criteria strong {
+    color: var(--meadow);
+    font-family: var(--font-head);
+  }
+
+  .verdict-reset {
+    margin-top: 1rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid rgba(62, 107, 68, 0.4);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--meadow);
+    font: inherit;
+    font-family: var(--font-head);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .hedgehog-caption {
+    margin-top: auto;
+    padding-top: 1.4rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+    text-align: center;
+  }
+
+  @media (max-width: 860px) {
+    .experience-header {
+      display: block;
+    }
+
+    .experience-hint {
+      margin-top: 0.8rem;
+      text-align: left;
+    }
+
+    .handshake-stage {
+      min-height: 190px;
+    }
+
+    .experience-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .experience-card {
+      min-height: 0;
+      border-radius: 24px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .story-head {
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 0.9rem;
+    }
+
+    .story-logo {
+      width: 56px;
+      border-radius: 16px;
+      font-size: 2.1rem;
+    }
+
+    .story-focus {
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+    }
+
+    .hedgehog-top {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .verdict-criteria li {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+  }
+</style>
