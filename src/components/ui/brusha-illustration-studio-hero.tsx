@@ -58,7 +58,7 @@ export interface BrushaProps {
     description: string[]
     navCta: BrushaCta
     primaryCta: BrushaCta
-    secondaryCta: BrushaCta
+    secondaryCta?: BrushaCta
   }
   /** Forces reduced motion on or off; by default the visitor's prefers-reduced-motion setting is used */
   reducedMotion?: boolean
@@ -2130,12 +2130,14 @@ const HeroContent = () => {
             {COPY.primaryCta.label}
             <ArrowRight aria-hidden className='lm-primary-arrow size-4' strokeWidth={2} />
           </a>
-          <a
-            href={COPY.secondaryCta.href}
-            className='text-[15px] font-medium underline decoration-[1.5px] underline-offset-[7px] md:text-[max(15px,calc(1.15*var(--u)))]'
-          >
-            {COPY.secondaryCta.label}
-          </a>
+          {COPY.secondaryCta && (
+            <a
+              href={COPY.secondaryCta.href}
+              className='text-[15px] font-medium underline decoration-[1.5px] underline-offset-[7px] md:text-[max(15px,calc(1.15*var(--u)))]'
+            >
+              {COPY.secondaryCta.label}
+            </a>
+          )}
         </div>
       </HeroReveal>
     </div>
