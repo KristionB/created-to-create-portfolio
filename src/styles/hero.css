@@ -88,7 +88,7 @@
   }
   [data-slot="brusha"] .lm-headline {
     max-width: 78%;
-    font-size: 11.4cqw;
+    font-size: 10.2cqw;
   }
   [data-slot="brusha"] .lm-description {
     max-width: 76%;
@@ -101,9 +101,12 @@
     padding-inline: 20px;
     font-size: 14.5px;
   }
+  [data-slot="brusha"] .lm-card {
+    min-height: min(100svh, 780px);
+  }
   [data-slot="brusha"] .lm-illustration {
-    width: 215%;
-    margin-left: -48%;
+    width: 225%;
+    margin-left: -52.7%;
   }
 }
 
