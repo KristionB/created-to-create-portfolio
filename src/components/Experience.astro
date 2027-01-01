@@ -32,16 +32,20 @@ const focusAreas = [
     <p class="experience-hint">The story first. Then the work, up close.</p>
   </div>
 
-  <div class="handshake-stage" aria-hidden="true">
-    <span class="handshake-glow"></span>
-    <span class="handshake-mark">H</span>
-    <span class="handshake-name">Handshake AI</span>
+  <div class="handshake-stage">
+    <span class="handshake-glow" aria-hidden="true"></span>
+    <canvas
+      class="handshake-fish"
+      role="img"
+      aria-label="Interactive fish shoal forming the Handshake AI H logo. Move your cursor through it or click to scatter the fish."
+    ></canvas>
+    <span class="handshake-name" aria-hidden="true">Handshake AI</span>
   </div>
 
   <div class="experience-cards">
     <article class="experience-card experience-story">
       <div class="story-head">
-        <span class="story-logo" aria-hidden="true">H</span>
+        <img class="story-logo" src="/handshake-ai-logo.svg" alt="Handshake AI logo" width="72" height="72" />
         <div>
           <h3>{experience.role}</h3>
           <p class="story-meta">{experience.company} · {experience.period}</p>
@@ -129,6 +133,122 @@ const focusAreas = [
 </section>
 
 <script>
+  // Interactive shoal: fish sampled from the actual Handshake H path
+  // (official avatar asset, /handshake-ai-logo.svg), in logo colors.
+  const fishCanvas = document.querySelector<HTMLCanvasElement>(".handshake-fish");
+  const fishCtx = fishCanvas?.getContext("2d");
+  if (fishCanvas && fishCtx) {
+    const H_PATH =
+      "M120.711 40.002L112.668 85.7519L89.0419 105.063L100.474 40.002H77.5727L56.3904 160.002H79.2919L85.1738 126.803L108.886 107.345L99.5287 160.002H122.443L143.613 40.002H120.711Z";
+    const COLORS = ["#052326", "#052326", "#052326", "#0b4f4a", "#0b4f4a", "#12836f", "#1fb6a6", "#7ac74f", "#d3fb52"];
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    type Fish = { x:number; y:number; vx:number; vy:number; hx:number; hy:number; size:number; color:string; phase:number; angle:number };
+    let fish: Fish[] = [];
+    let W = 0, H = 0, raf = 0, visible = true;
+    const pointer = { x: -9999, y: -9999, active: false };
+
+    const sampleHomes = (w:number, h:number) => {
+      // Rasterize the H path offscreen and sample filled points.
+      const scale = Math.min(w / 132, h / 152);
+      const off = document.createElement("canvas");
+      off.width = Math.max(2, Math.floor(w)); off.height = Math.max(2, Math.floor(h));
+      const octx = off.getContext("2d")!;
+      octx.translate(w/2 - 100*scale, h/2 - 100*scale);
+      octx.scale(scale, scale);
+      octx.fillStyle = "#000";
+      octx.fill(new Path2D(H_PATH));
+      const data = octx.getImageData(0,0,off.width,off.height).data;
+      const pts: {x:number;y:number}[] = [];
+      const step = w < 520 ? 5 : 5;
+      for (let y=0;y<off.height;y+=step) for (let x=0;x<off.width;x+=step) {
+        if (data[(y*off.width+x)*4+3] > 120) pts.push({x:x+(Math.random()-0.5)*3, y:y+(Math.random()-0.5)*3});
+      }
+      return pts;
+    };
+
+    const build = () => {
+      const rect = fishCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = rect.width; H = rect.height;
+      fishCanvas.width = Math.floor(W*dpr); fishCanvas.height = Math.floor(H*dpr);
+      fishCtx.setTransform(dpr,0,0,dpr,0,0);
+      const homes = sampleHomes(W,H);
+      fish = homes.map((home,i)=>({
+        x: reduced ? home.x : W/2 + (Math.random()-0.5)*W*0.7,
+        y: reduced ? home.y : H/2 + (Math.random()-0.5)*H*0.8,
+        vx:0, vy:0, hx:home.x, hy:home.y,
+        size: (W<520?9:11) + Math.random()*4,
+        color: COLORS[i % COLORS.length],
+        phase: Math.random()*Math.PI*2,
+        angle: -Math.PI/2 + (Math.random()-0.5)*0.7,
+      }));
+      if (reduced) draw(0);
+    };
+
+    const drawFish = (f:Fish, now:number) => {
+      const len=f.size, wid=len*0.36;
+      const speed=Math.hypot(f.vx,f.vy);
+      if (speed>0.25) f.angle=Math.atan2(f.vy,f.vx);
+      const wiggle=reduced?0:Math.sin(now*0.012+f.phase)*wid*0.6;
+      fishCtx.save(); fishCtx.translate(f.x,f.y); fishCtx.rotate(f.angle);
+      fishCtx.fillStyle=f.color;
+      fishCtx.beginPath();
+      fishCtx.moveTo(len*0.55,0);
+      fishCtx.quadraticCurveTo(len*0.1,-wid,-len*0.32,-wid*0.45);
+      fishCtx.lineTo(-len*0.32,wid*0.45);
+      fishCtx.quadraticCurveTo(len*0.1,wid,len*0.55,0);
+      fishCtx.moveTo(-len*0.3,0);
+      fishCtx.lineTo(-len*0.64,-wid*0.95+wiggle);
+      fishCtx.lineTo(-len*0.48,wiggle*0.4);
+      fishCtx.lineTo(-len*0.64,wid*0.95+wiggle);
+      fishCtx.closePath(); fishCtx.fill();
+      fishCtx.fillStyle = f.color==="#d3fb52"||f.color==="#7af3ff" ? "#052326" : "#f8f6f1";
+      fishCtx.beginPath(); fishCtx.arc(len*0.3,-wid*0.18,Math.max(0.9,len*0.07),0,Math.PI*2); fishCtx.fill();
+      fishCtx.restore();
+    };
+
+    const draw = (now:number) => { fishCtx.clearRect(0,0,W,H); for (const f of fish) drawFish(f,now); };
+
+    const tick = (now:number) => {
+      for (const f of fish) {
+        let ax=(f.hx-f.x)*0.012, ay=(f.hy-f.y)*0.012;
+        ax += Math.sin(now*0.0016+f.phase)*0.012;
+        ay += Math.cos(now*0.0013+f.phase)*0.012;
+        if (pointer.active) {
+          const dx=f.x-pointer.x, dy=f.y-pointer.y, d=Math.hypot(dx,dy);
+          if (d<110 && d>0.01) { const force=(1-d/110)*2.4; ax+=dx/d*force; ay+=dy/d*force; }
+        }
+        f.vx=(f.vx+ax)*0.86; f.vy=(f.vy+ay)*0.86;
+        f.x+=f.vx; f.y+=f.vy;
+      }
+      draw(now);
+      if (visible && !reduced) raf=requestAnimationFrame(tick);
+    };
+
+    const toLocal=(e:PointerEvent)=>{ const r=fishCanvas.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; };
+    fishCanvas.addEventListener("pointermove",(e)=>{ const p=toLocal(e); pointer.x=p.x; pointer.y=p.y; pointer.active=true; });
+    fishCanvas.addEventListener("pointerleave",()=>{ pointer.active=false; });
+    fishCanvas.addEventListener("pointerdown",(e)=>{
+      const p=toLocal(e);
+      for (const f of fish) {
+        const dx=f.x-p.x, dy=f.y-p.y, d=Math.hypot(dx,dy)||1;
+        const force=Math.max(0,1-d/320)*9+2;
+        f.vx+=dx/d*force+(Math.random()-0.5)*2; f.vy+=dy/d*force+(Math.random()-0.5)*2;
+      }
+    });
+
+    build();
+    if (!reduced) raf=requestAnimationFrame(tick);
+    new IntersectionObserver((entries)=>{
+      visible=entries[0].isIntersecting;
+      if (visible && !reduced) { cancelAnimationFrame(raf); raf=requestAnimationFrame(tick); }
+    }).observe(fishCanvas);
+    let resizeTimer=0;
+    window.addEventListener("resize",()=>{ clearTimeout(resizeTimer); resizeTimer=window.setTimeout(build,180); });
+  }
+</script>
+
+<script>
   const options = document.querySelectorAll<HTMLButtonElement>(".output-option");
   const verdict = document.querySelector<HTMLElement>(".hedgehog-verdict");
   const verdictTitle = document.querySelector<HTMLElement>(".verdict-title");
@@ -190,7 +310,7 @@ const focusAreas = [
     position: relative;
     display: grid;
     place-items: center;
-    min-height: 230px;
+    min-height: 330px;
     margin-top: 1rem;
   }
 
@@ -203,19 +323,12 @@ const focusAreas = [
     filter: blur(8px);
   }
 
-  .handshake-mark {
+  .handshake-fish {
     position: relative;
-    font-family: var(--font-head);
-    font-size: clamp(7rem, 16vw, 11rem);
-    font-style: italic;
-    font-weight: 800;
-    line-height: 0.85;
-    letter-spacing: -0.12em;
-    color: transparent;
-    background: linear-gradient(120deg, #168f83 8%, #58b7a5 46%, #b7c94e 92%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    filter: drop-shadow(0 18px 24px rgba(62, 107, 68, 0.2));
+    width: min(560px, 92vw);
+    height: 300px;
+    cursor: pointer;
+    touch-action: pan-y;
   }
 
   .handshake-name {
@@ -262,18 +375,10 @@ const focusAreas = [
   }
 
   .story-logo {
-    display: grid;
-    place-items: center;
     width: 72px;
-    aspect-ratio: 1;
+    height: 72px;
     border-radius: 20px;
-    font-family: var(--font-head);
-    font-size: 2.7rem;
-    font-style: italic;
-    font-weight: 800;
-    color: #fffdf7;
-    background: linear-gradient(135deg, #168f83, #8fbc4d);
-    box-shadow: 0 14px 28px rgba(62, 107, 68, 0.22);
+    box-shadow: 0 14px 28px rgba(5, 35, 38, 0.22);
   }
 
   .story-head h3,
@@ -556,8 +661,12 @@ const focusAreas = [
 
     .story-logo {
       width: 56px;
+      height: 56px;
       border-radius: 16px;
-      font-size: 2.1rem;
+    }
+
+    .handshake-fish {
+      height: 255px;
     }
 
     .story-focus {
