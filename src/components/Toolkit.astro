@@ -1,17 +1,26 @@
 ---
-import { toolkit } from "../data/work";
+import { toolkitCategories } from "../data/work";
 ---
 
 <section class="section" id="toolkit" aria-labelledby="toolkit-heading">
   <p class="kicker">04 · Technical Toolkit</p>
   <h2 id="toolkit-heading">Tools I build with</h2>
-  <p class="lede">Every skill below is tied to where I've actually used it.</p>
-  <div class="grid toolkit-grid">
+  <p class="lede">Grouped by how I use them. Every skill below is tied to where I've actually used it.</p>
+  <div class="toolkit-categories">
     {
-      toolkit.map((item) => (
-        <article class="panel tool-card">
-          <p class="skill">{item.skill}</p>
-          <p class="evidence">{item.evidence}</p>
+      toolkitCategories.map((category, index) => (
+        <article class={`panel toolkit-category toolkit-category-${index + 1}`}>
+          <p class="toolkit-number" aria-hidden="true">0{index + 1}</p>
+          <h3>{category.title}</h3>
+          <p class="toolkit-description">{category.description}</p>
+          <ul class="skill-chips" aria-label={`${category.title} skills`}>
+            {category.skills.map((item) => (
+              <li class="skill-chip">
+                <span class="skill-name">{item.skill}</span>
+                <span class="skill-evidence">{item.evidence}</span>
+              </li>
+            ))}
+          </ul>
         </article>
       ))
     }

@@ -39,12 +39,35 @@ export const experience = {
 } as const;
 
 /** Each skill names its evidence so the toolkit is proof, not a keyword cloud. */
-export const toolkit = [
-  { skill: "Python", evidence: "Programming coursework & projects" },
-  { skill: "SQL", evidence: "Information Systems coursework" },
-  { skill: "JavaScript", evidence: "FaithRace" },
-  { skill: "AI Response Evaluation", evidence: "Handshake AI" },
-  { skill: "Audio Transcription", evidence: "Handshake AI" },
-  { skill: "HTML & CSS", evidence: "FaithRace" },
-  { skill: "Product & System Design", evidence: "FaithRace" },
+export const toolkitCategories = [
+  {
+    title: "AI & Evaluation",
+    description: "Judging model output and learning how AI systems behave.",
+    skills: [
+      { skill: "AI response evaluation", evidence: "Handshake AI" },
+      { skill: "Model validation", evidence: "Handshake AI" },
+      { skill: "Audio transcription", evidence: "Handshake AI" },
+      { skill: "Google Teachable Machine", evidence: "Image classification project" },
+      { skill: "Ollama local models", evidence: "Local model setup" },
+    ],
+  },
+  {
+    title: "Code & Data",
+    description: "Building the logic, structure, and data behind the product.",
+    skills: [
+      { skill: "Python", evidence: "Coursework & projects" },
+      { skill: "SQL", evidence: "Information Systems coursework" },
+      { skill: "JavaScript", evidence: "FaithRace" },
+      { skill: "HTML & CSS", evidence: "FaithRace & portfolio" },
+    ],
+  },
+  {
+    title: "Product & Design",
+    description: "Turning a real problem into a clear, usable experience.",
+    skills: [
+      { skill: "UX design", evidence: "Portfolio & FaithRace" },
+      { skill: "System design", evidence: "FaithRace" },
+      { skill: "Product thinking & PRDs", evidence: "Portfolio & FaithRace" },
+    ],
+  },
 ] as const;
