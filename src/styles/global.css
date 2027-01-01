@@ -256,7 +256,8 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 /* ---- Projects / Experience / Toolkit ---- */
 .case-grid {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  margin-top: 1.6rem;
+  align-items: start;
+  margin-top: 1.25rem;
 }
 .case-card h3, .pillar h3 { font-size: 1.05rem; color: var(--accent); margin-bottom: 0.5rem; }
 .case-card p, .pillar p { color: var(--muted); font-size: 0.98rem; }
